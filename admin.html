@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Redaksi — Panel Admin Berita</title>
+  <title>Meja Redaksi Pro — Dashboard Admin Berita</title>
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Tailwind CSS -->
@@ -15,6 +15,7 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
           },
           colors: {
             brand: {
@@ -30,20 +31,25 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Merriweather (untuk Mode Baca Fokus) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     body { font-family: 'Inter', sans-serif; }
+    .article-serif { font-family: 'Merriweather', Georgia, serif; }
     .glass-card {
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
+    /* Transisi halus sidebar */
+    .sidebar-transition {
+      transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
   <!-- ======================================================================= -->
   <!-- VIEW 1: HALAMAN LOGIN ADMIN                                             -->
@@ -80,180 +86,441 @@
       </form>
 
       <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <a href="index.html" class="hover:text-brand-500 transition">&larr; Kembali ke Form Kirim Berita</a>
+        <a href="index.html" class="hover:text-brand-500 transition">&larr; Form Kirim Berita</a>
         <button type="button" class="theme-toggle-btn hover:text-slate-600 dark:hover:text-slate-200">Ubah Tema</button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- VIEW 2: DASHBOARD UTAMA REDAKSI                                         -->
+  <!-- VIEW 2: DASHBOARD UTAMA DENGAN SIDEBAR COLLAPSIBLE                      -->
   <!-- ======================================================================= -->
-  <div id="dashboardView" class="hidden flex-col flex-grow">
+  <div id="dashboardView" class="hidden min-h-screen flex-grow">
     
-    <!-- Header -->
-    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+    <!-- Backdrop Sidebar Mobile -->
+    <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-xs hidden lg:hidden"></div>
+
+    <!-- SIDEBAR MENU SAMPING -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sidebar-transition -translate-x-full lg:translate-x-0 shrink-0">
+      
+      <!-- Bagian Atas Sidebar: Logo + Tombol Ciutkan -->
+      <div>
+        <div class="h-16 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-bold shadow-md shadow-brand-500/20 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+            </div>
+            <div class="sidebar-label whitespace-nowrap">
+              <span class="font-bold text-sm tracking-tight block leading-none">Meja Redaksi</span>
+              <span class="text-[11px] text-slate-400 mt-0.5 block">Admin Portal Pro</span>
+            </div>
           </div>
-          <div>
-            <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none">Meja Redaksi</h1>
-            <p id="adminEmailLabel" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[180px] sm:max-w-xs">Memuat akun...</p>
+
+          <!-- Tombol Perlebar / Ciutkan (Desktop) -->
+          <button id="collapseSidebarBtn" type="button" title="Perlebar / Ciutkan Menu"
+            class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <svg id="collapseIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
+          </button>
+
+          <!-- Tombol Tutup (Mobile) -->
+          <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+
+        <!-- Daftar Navigasi Utama -->
+        <nav class="p-3 space-y-1.5">
+          <button type="button" data-tab="naskah" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 transition group" title="Naskah Masuk">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span class="sidebar-label whitespace-nowrap flex-grow text-left">Naskah Masuk</span>
+            <span id="sidebarBadgePending" class="sidebar-label px-2 py-0.5 text-[11px] rounded-full bg-amber-500 text-white font-bold">0</span>
+          </button>
+
+          <button type="button" data-tab="kontributor" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Statistik & Rekap Kontributor">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            <span class="sidebar-label whitespace-nowrap text-left">Statistik &amp; Rekap</span>
+          </button>
+
+          <button type="button" data-tab="ai_settings" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Asisten AI & Template">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span class="sidebar-label whitespace-nowrap text-left">Asisten AI &amp; Template</span>
+          </button>
+
+          <a href="index.html" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Buka Form Pengirim">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            <span class="sidebar-label whitespace-nowrap text-left">Form Publik</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bagian Bawah Sidebar: Profil Admin & Logout -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center gap-2.5 overflow-hidden">
+          <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-bold shrink-0" id="adminAvatar">ED</div>
+          <div class="sidebar-label overflow-hidden">
+            <p class="text-xs font-semibold truncate" id="adminEmailLabel">editor@redaksi</p>
+            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">● Online</p>
           </div>
         </div>
 
+        <button id="btnLogout" type="button" title="Keluar"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+          <span class="sidebar-label whitespace-nowrap">Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN KANAN -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <!-- Tombol Hamburger Mobile -->
+          <button id="openMobileSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <h2 id="pageTitle" class="font-bold text-base sm:text-lg tracking-tight">Naskah Masuk</h2>
+        </div>
+
         <div class="flex items-center gap-2">
+          <button id="btnExportCsvTop" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span class="hidden sm:inline">Ekspor Excel/CSV</span>
+          </button>
+
           <button type="button" class="theme-toggle-btn p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ubah Tema">
             <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
             <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
           </button>
+        </div>
+      </header>
 
-          <button id="btnLogout" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-            <span>Keluar</span>
+      <!-- =================================================================== -->
+      <!-- TAB 1: NASKAH MASUK                                                 -->
+      <!-- =================================================================== -->
+      <section id="tab-naskah" class="tab-panel p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        
+        <!-- Statistik Ringkas -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Naskah Masuk</p>
+            <p id="statTotal" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <p class="text-xs text-amber-600 dark:text-amber-400 font-medium">Menunggu Review</p>
+            <p id="statPending" class="text-2xl font-bold mt-1 text-amber-600 dark:text-amber-400">0</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Disetujui / Terbit</p>
+            <p id="statApproved" class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">0</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">Ditolak / Revisi</p>
+            <p id="statRejected" class="text-2xl font-bold mt-1 text-rose-600 dark:text-rose-400">0</p>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col xl:flex-row gap-3 justify-between">
+          <div class="flex flex-wrap gap-2" id="statusFilterGroup">
+            <button data-status="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">Semua</button>
+            <button data-status="menunggu_review" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Menunggu Review</button>
+            <button data-status="disetujui" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Disetujui</button>
+            <button data-status="ditolak" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Ditolak</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="categoryFilter" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium outline-none">
+              <option value="all">Semua Kategori</option>
+              <option value="Berita">Berita</option>
+              <option value="Daerah">Daerah</option>
+              <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+              <option value="Artikel">Artikel</option>
+            </select>
+
+            <input type="search" id="searchInput" placeholder="Cari judul, penulis, atau catatan..."
+              class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-brand-500 min-w-[230px]">
+          </div>
+        </div>
+
+        <!-- Loading & Empty State -->
+        <div id="loadingList" class="text-center py-12">
+          <div class="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+          <p class="text-sm text-slate-500">Memuat daftar naskah masuk...</p>
+        </div>
+
+        <div id="emptyState" class="hidden text-center py-14 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800">
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Belum ada naskah yang sesuai dengan filter.</p>
+        </div>
+
+        <!-- Grid Daftar Naskah -->
+        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: STATISTIK & REKAP KONTRIBUTOR (LEADERBOARD + EXPORT)         -->
+      <!-- =================================================================== -->
+      <section id="tab-kontributor" class="tab-panel hidden p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800">
+          <div>
+            <h3 class="text-lg font-bold">Leaderboard &amp; Rekap Kontributor</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Peringkat penulis paling aktif dan distribusi kategori naskah masuk.</p>
+          </div>
+          <button id="btnExportCsvMain" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-md shadow-emerald-500/20 transition inline-flex items-center gap-2 self-start">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Unduh Laporan Lengkap (.CSV)
           </button>
         </div>
-      </div>
-    </header>
 
-    <!-- Main Container -->
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-grow space-y-6">
-      
-      <!-- Statistik Ringkas -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Naskah Masuk</p>
-          <p id="statTotal" class="text-2xl font-bold mt-1">0</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs text-amber-600 dark:text-amber-400 font-medium">Menunggu Review</p>
-          <p id="statPending" class="text-2xl font-bold mt-1 text-amber-600 dark:text-amber-400">0</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Disetujui / Terbit</p>
-          <p id="statApproved" class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">0</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
-          <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">Ditolak / Arsip</p>
-          <p id="statRejected" class="text-2xl font-bold mt-1 text-rose-600 dark:text-rose-400">0</p>
-        </div>
-      </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Tabel Leaderboard Penulis -->
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-sm">Top Kontributor Aktif</h4>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 uppercase">
+                  <tr>
+                    <th class="px-6 py-3">Peringkat</th>
+                    <th class="px-6 py-3">Nama Penulis</th>
+                    <th class="px-6 py-3 text-center">Total Kiriman</th>
+                    <th class="px-6 py-3 text-center">Disetujui</th>
+                    <th class="px-6 py-3 text-right">Total Kata</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboardBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
 
-      <!-- Filter & Pencarian -->
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row gap-3 justify-between">
-        <div class="flex flex-wrap gap-2" id="statusFilterGroup">
-          <button data-status="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition">Semua</button>
-          <button data-status="menunggu_review" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Menunggu Review</button>
-          <button data-status="disetujui" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Disetujui</button>
-          <button data-status="ditolak" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Ditolak</button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2">
-          <select id="categoryFilter" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium outline-none">
-            <option value="all">Semua Kategori</option>
-            <option value="Berita">Berita</option>
-            <option value="Daerah">Daerah</option>
-            <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
-            <option value="Artikel">Artikel</option>
-          </select>
-
-          <input type="search" id="searchInput" placeholder="Cari judul atau penulis..."
-            class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-brand-500 min-w-[210px]">
-        </div>
-      </div>
-
-      <!-- Loading State -->
-      <div id="loadingList" class="text-center py-12">
-        <div class="w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-        <p class="text-sm text-slate-500">Memuat daftar naskah masuk...</p>
-      </div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden text-center py-14 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800">
-        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Belum ada naskah yang sesuai dengan filter.</p>
-      </div>
-
-      <!-- Grid Daftar Naskah -->
-      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-    </main>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- MODAL BACA LENGKAP, SALIN & AKSI REDAKSI                                -->
-  <!-- ======================================================================= -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="modalCategory" class="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-semibold"></span>
-          <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
-          <span id="modalDate" class="text-xs text-slate-400"></span>
-        </div>
-        <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-      </div>
-
-      <!-- Modal Body (Scrollable) -->
-      <div class="p-6 overflow-y-auto space-y-6">
-        <!-- Judul -->
-        <div>
-          <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold leading-snug"></h2>
-          <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
-            <span><strong>Penulis:</strong> <span id="modalAuthor"></span></span>
-            <span><strong>Email:</strong> <span id="modalEmail"></span></span>
-            <a id="modalWaLink" href="#" target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline flex items-center gap-1">
-              <span>WhatsApp: <span id="modalWa"></span></span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-            <span><strong>Jumlah Kata:</strong> <span id="modalWordCount"></span></span>
+          <!-- Distribusi Kategori -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+            <h4 class="font-bold text-sm">Distribusi Kategori</h4>
+            <div id="categoryStatsList" class="space-y-3"></div>
           </div>
         </div>
+      </section>
 
-        <!-- Foto Pendukung + Tombol Unduh/Buka Asli -->
-        <div class="space-y-2">
-          <div class="relative rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <img id="modalImage" src="" alt="Foto Pendukung Berita" class="max-h-80 w-full object-contain mx-auto">
+      <!-- =================================================================== -->
+      <!-- TAB 3: PENGATURAN ASISTEN AI & TEMPLATE                             -->
+      <!-- =================================================================== -->
+      <section id="tab-ai_settings" class="tab-panel hidden p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Integrasi Opsional (Gratis)</span>
+            <h3 class="text-lg font-bold mt-2">Konfigurasi Asisten AI Redaksi (Gemini API)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              Masukkan API Key gratis dari Google AI Studio untuk mengaktifkan tombol <strong>Saran Judul SEO</strong>, <strong>Ringkasan Lead</strong>, dan <strong>Cek Ejaan (PUEBI)</strong> langsung saat menyunting naskah. Kunci disimpan aman hanya di browser Anda (<code>localStorage</code>).
+            </p>
           </div>
-          <div class="flex flex-wrap gap-2 justify-end">
-            <a id="modalDownloadImgBtn" href="#" target="_blank" download class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-              Buka / Unduh Foto Asli
-            </a>
-            <button id="btnCopyImgUrl" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition inline-flex items-center gap-1.5">
-              Salin Link Foto
+
+          <div class="space-y-3">
+            <label for="geminiApiKeyInput" class="block text-xs font-semibold">Gemini API Key</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..."
+                class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+              <button id="btnSaveAiKey" type="button" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                Simpan API Key
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-400">Dapatkan gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-brand-500 underline">aistudio.google.com/apikey</a>.</p>
+          </div>
+
+          <hr class="border-slate-200 dark:border-slate-800">
+
+          <div class="space-y-3">
+            <label for="defaultHashtagsInput" class="block text-xs font-semibold">Tagar Bawaan Caption Media Sosial</label>
+            <input type="text" id="defaultHashtagsInput" value="#JSITLampung #SekolahIslamTerpadu #BeritaSekolah #Lampung"
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-brand-500">
+            <button id="btnSaveHashtags" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold transition">
+              Simpan Tagar
             </button>
           </div>
         </div>
+      </section>
 
-        <!-- Isi Naskah -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Isi Naskah</span>
-            <div class="flex gap-2">
-              <button id="btnCopyTitle" type="button" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 hover:bg-brand-100 text-xs font-semibold transition">
-                Salin Judul
-              </button>
-              <button id="btnCopyBody" type="button" class="px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 hover:bg-brand-100 text-xs font-semibold transition">
-                Salin Isi Naskah
-              </button>
-              <button id="btnCopyAll" type="button" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white hover:bg-brand-700 text-xs font-semibold transition">
-                Salin Semua (Siap Tempel)
-              </button>
-            </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL MEJA KERJA EDITOR (BACA FOKUS, EDIT, AI, WA, SOSMED, CATATAN)     -->
+  <!-- ======================================================================= -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto max-h-[94vh] flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-slate-50/70 dark:bg-slate-900">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-semibold"></span>
+          <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+          <span id="modalReadTime" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium"></span>
+          <span id="modalDate" class="text-xs text-slate-400"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Switch Mode: Editor vs Pratinjau Portal -->
+          <div class="bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl flex text-xs font-semibold">
+            <button type="button" id="modeEditBtn" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-xs transition">Mode Editor</button>
+            <button type="button" id="modePreviewBtn" class="px-3 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition">Pratinjau Artikel</button>
           </div>
-          <div id="modalBody" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed whitespace-pre-line select-all"></div>
+
+          <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
         </div>
       </div>
 
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-grow">
+        
+        <!-- =============================================================== -->
+        <!-- SUB-VIEW A: MODE EDITOR LENGKAP                                 -->
+        <!-- =============================================================== -->
+        <div id="editorSubView" class="space-y-6">
+          
+          <!-- Info Penulis & Kontak Cepat -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span><strong>Penulis:</strong> <span id="modalAuthor"></span></span>
+              <span><strong>Email:</strong> <span id="modalEmail"></span></span>
+              <span><strong>WA:</strong> <span id="modalWa"></span></span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btnWaApprove" class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 font-semibold transition inline-flex items-center gap-1">
+                WA Kabar Terbit
+              </button>
+              <button type="button" id="btnWaRevision" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 hover:bg-amber-200 font-semibold transition inline-flex items-center gap-1">
+                WA Minta Revisi
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid 2 Kolom: Kiri (Edit Naskah) | Kanan (Foto, AI & Catatan Redaksi) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Kolom Kiri (2/3): Form Edit Judul, Kategori & Isi -->
+            <div class="lg:col-span-2 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-500 mb-1">Kategori</label>
+                  <select id="editCategoryInput" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold outline-none">
+                    <option value="Berita">Berita</option>
+                    <option value="Daerah">Daerah</option>
+                    <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+                    <option value="Artikel">Artikel</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-500 mb-1">Judul Naskah (Bisa Diedit Langsung)</label>
+                  <input type="text" id="editTitleInput" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-bold outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="text-xs font-semibold text-slate-500">Isi Naskah (<span id="editWordCountLabel">0</span> kata)</label>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" id="btnCopyTitle" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-semibold transition">Salin Judul</button>
+                    <button type="button" id="btnCopyBody" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-semibold transition">Salin Isi</button>
+                    <button type="button" id="btnCopySocial" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 text-[11px] font-semibold transition">Salin Caption Sosmed</button>
+                    <button type="button" id="btnCopyAll" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white hover:bg-brand-700 text-[11px] font-semibold transition">Salin Semua</button>
+                  </div>
+                </div>
+                <textarea id="editBodyInput" rows="13" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="button" id="btnSaveEdits" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                  Simpan Perubahan Naskah
+                </button>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan (1/3): Foto, Asisten AI, Catatan Internal -->
+            <div class="space-y-4">
+              
+              <!-- Foto Pendukung -->
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+                <span class="text-xs font-semibold block">Foto Pendukung</span>
+                <img id="modalImage" src="" alt="Foto Pendukung" class="w-full h-40 object-cover rounded-xl bg-slate-200 dark:bg-slate-800">
+                <div class="grid grid-cols-2 gap-2">
+                  <a id="modalDownloadImgBtn" href="#" target="_blank" download class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-[11px] font-semibold hover:bg-slate-100 transition">
+                    Buka / Unduh
+                  </a>
+                  <button id="btnCopyImgUrl" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold hover:bg-slate-100 transition">
+                    Salin URL Foto
+                  </button>
+                </div>
+              </div>
+
+              <!-- Asisten AI Redaksi -->
+              <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Asisten AI Redaksi
+                  </span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" id="btnAiHeadlines" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
+                    Saran 3 Judul
+                  </button>
+                  <button type="button" id="btnAiSummary" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
+                    Ringkas / Lead
+                  </button>
+                </div>
+                <div id="aiOutputBox" class="hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 text-xs leading-relaxed whitespace-pre-line border border-indigo-100 dark:border-indigo-900 max-h-40 overflow-y-auto"></div>
+              </div>
+
+              <!-- Catatan Internal Redaksi -->
+              <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="editorialNoteInput" class="text-xs font-bold text-amber-800 dark:text-amber-300">Catatan Internal Redaksi</label>
+                  <span id="lastEditorBadge" class="text-[10px] text-slate-400"></span>
+                </div>
+                <textarea id="editorialNoteInput" rows="2" placeholder="Contoh: Foto sudah oke, menunggu jadwal tayang besok pagi..."
+                  class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 text-xs outline-none"></textarea>
+                <button type="button" id="btnSaveNote" class="w-full py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-semibold transition">
+                  Simpan Catatan
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-VIEW B: PRATINJAU ARTIKEL PORTAL BERITA (READER MODE)        -->
+        <!-- =============================================================== -->
+        <div id="previewSubView" class="hidden max-w-2xl mx-auto py-4 space-y-6">
+          <div class="space-y-3">
+            <span id="previewCat" class="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-semibold"></span>
+            <h1 id="previewTitle" class="text-2xl sm:text-3xl font-bold leading-tight"></h1>
+            <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 border-y border-slate-200 dark:border-slate-800 py-2.5">
+              <span>Oleh <strong id="previewAuthor" class="text-slate-800 dark:text-slate-200"></strong></span>
+              <span>&bull;</span>
+              <span id="previewDate"></span>
+              <span>&bull;</span>
+              <span id="previewReadTime"></span>
+            </div>
+          </div>
+
+          <figure class="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800">
+            <img id="previewImage" src="" alt="Foto Artikel" class="w-full max-h-96 object-cover">
+          </figure>
+
+          <div id="previewBody" class="article-serif text-base leading-8 text-slate-700 dark:text-slate-200 whitespace-pre-line"></div>
+        </div>
+
+      </div>
+
       <!-- Modal Footer (Aksi Persetujuan & Hapus) -->
-      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <button id="btnDeleteDoc" type="button" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-semibold transition">
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button id="btnDeleteDoc" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-semibold transition">
           Hapus Permanen
         </button>
 
@@ -278,7 +545,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // Konfigurasi Firebase Project Anda
     const firebaseConfig = {
@@ -293,6 +560,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    let currentAdminEmail = '';
 
     // =========================================================================
     // 1. TEMA DARK / LIGHT MODE
@@ -309,7 +577,74 @@
     });
 
     // =========================================================================
-    // 2. TOAST NOTIFICATION
+    // 2. SIDEBAR COLLAPSIBLE & NAVIGASI TAB
+    // =========================================================================
+    const sidebar = document.getElementById('sidebar');
+    const collapseSidebarBtn = document.getElementById('collapseSidebarBtn');
+    const collapseIcon = document.getElementById('collapseIcon');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    const openMobileSidebarBtn = document.getElementById('openMobileSidebarBtn');
+    const closeMobileSidebarBtn = document.getElementById('closeMobileSidebarBtn');
+    let isSidebarCollapsed = localStorage.getItem('sidebar_collapsed') === 'true';
+
+    function applySidebarState() {
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (isSidebarCollapsed) {
+        sidebar.classList.remove('w-64');
+        sidebar.classList.add('w-20');
+        collapseIcon.classList.add('rotate-180');
+        labels.forEach(el => el.classList.add('lg:hidden'));
+      } else {
+        sidebar.classList.remove('w-20');
+        sidebar.classList.add('w-64');
+        collapseIcon.classList.remove('rotate-180');
+        labels.forEach(el => el.classList.remove('lg:hidden'));
+      }
+    }
+    applySidebarState();
+
+    collapseSidebarBtn.addEventListener('click', () => {
+      isSidebarCollapsed = !isSidebarCollapsed;
+      localStorage.setItem('sidebar_collapsed', isSidebarCollapsed);
+      applySidebarState();
+    });
+
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      mobileBackdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      mobileBackdrop.classList.add('hidden');
+    }
+    openMobileSidebarBtn.addEventListener('click', openMobileSidebar);
+    closeMobileSidebarBtn.addEventListener('click', closeMobileSidebar);
+    mobileBackdrop.addEventListener('click', closeMobileSidebar);
+
+    // Tab Navigation
+    const pageTitles = {
+      naskah: 'Naskah Masuk',
+      kontributor: 'Statistik & Rekap Kontributor',
+      ai_settings: 'Asisten AI & Template'
+    };
+
+    document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-tab-btn').forEach(b => {
+          b.className = "nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition";
+        });
+        btn.className = "nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 transition group";
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${targetTab}`).classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = pageTitles[targetTab] || 'Dashboard';
+        closeMobileSidebar();
+      });
+    });
+
+    // =========================================================================
+    // 3. TOAST & CLIPBOARD HELPER
     // =========================================================================
     const toastEl = document.getElementById('toast');
     let toastTimer;
@@ -317,36 +652,57 @@
       toastEl.textContent = msg;
       toastEl.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 3000);
     }
 
     async function copyToClipboard(text, label) {
       try {
         await navigator.clipboard.writeText(text);
-        showToast(`${label} berhasil disalin ke clipboard!`);
+        showToast(`${label} berhasil disalin!`);
       } catch {
         showToast('Gagal menyalin otomatis. Silakan salin manual.');
       }
     }
 
     // =========================================================================
-    // 3. AUTENTIKASI ADMIN (FIREBASE AUTH)
+    // 4. PENGATURAN AI & TAGAR (LOCALSTORAGE)
+    // =========================================================================
+    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+    const defaultHashtagsInput = document.getElementById('defaultHashtagsInput');
+
+    geminiApiKeyInput.value = localStorage.getItem('redaksi_gemini_key') || '';
+    if (localStorage.getItem('redaksi_hashtags')) {
+      defaultHashtagsInput.value = localStorage.getItem('redaksi_hashtags');
+    }
+
+    document.getElementById('btnSaveAiKey').addEventListener('click', () => {
+      localStorage.setItem('redaksi_gemini_key', geminiApiKeyInput.value.trim());
+      showToast('Gemini API Key berhasil disimpan di browser!');
+    });
+
+    document.getElementById('btnSaveHashtags').addEventListener('click', () => {
+      localStorage.setItem('redaksi_hashtags', defaultHashtagsInput.value.trim());
+      showToast('Tagar media sosial berhasil disimpan!');
+    });
+
+    // =========================================================================
+    // 5. AUTENTIKASI ADMIN (FIREBASE AUTH)
     // =========================================================================
     const loginView = document.getElementById('loginView');
     const dashboardView = document.getElementById('dashboardView');
     const loginForm = document.getElementById('loginForm');
     const loginError = document.getElementById('loginError');
     const btnLogin = document.getElementById('btnLogin');
-    const adminEmailLabel = document.getElementById('adminEmailLabel');
-
     let unsubscribeSnapshot = null;
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        currentAdminEmail = user.email;
         loginView.classList.add('hidden');
         dashboardView.classList.remove('hidden');
         dashboardView.classList.add('flex');
-        adminEmailLabel.textContent = user.email;
+        document.getElementById('adminEmailLabel').textContent = user.email;
+        document.getElementById('adminAvatar').textContent = user.email.slice(0, 2).toUpperCase();
         listenArticles();
       } else {
         if (unsubscribeSnapshot) unsubscribeSnapshot();
@@ -362,13 +718,10 @@
       btnLogin.disabled = true;
       btnLogin.textContent = "Memverifikasi...";
 
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value;
-
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value);
         loginForm.reset();
-      } catch (err) {
+      } catch {
         loginError.textContent = "Login gagal: Periksa kembali email dan kata sandi admin.";
         loginError.classList.remove('hidden');
       } finally {
@@ -380,7 +733,7 @@
     document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
 
     // =========================================================================
-    // 4. REAL-TIME LISTENER FIRESTORE & RENDER DATA
+    // 6. REAL-TIME LISTENER FIRESTORE, STATISTIK & EXPORT CSV
     // =========================================================================
     let allArticles = [];
     let currentStatusFilter = 'all';
@@ -400,27 +753,107 @@
           id: docSnap.id,
           ...docSnap.data()
         }));
-        updateStats();
+        updateStatsAndLeaderboard();
         renderArticles();
-
-        // Update modal jika sedang terbuka
-        if (activeArticle) {
-          const updated = allArticles.find(a => a.id === activeArticle.id);
-          if (updated) openArticleModal(updated);
-        }
       }, (err) => {
         loadingList.classList.add('hidden');
-        showToast("Gagal memuat data: Pastikan Firestore Rules sudah mengizinkan admin membaca.");
+        showToast("Gagal memuat data: Pastikan Firestore Rules mengizinkan admin membaca.");
         console.error(err);
       });
     }
 
-    function updateStats() {
+    function countWords(text) {
+      const cleaned = (text || '').trim();
+      return cleaned ? cleaned.split(/\s+/).length : 0;
+    }
+
+    function updateStatsAndLeaderboard() {
+      const pendingCount = allArticles.filter(a => (a.status || 'menunggu_review') === 'menunggu_review').length;
       document.getElementById('statTotal').textContent = allArticles.length;
-      document.getElementById('statPending').textContent = allArticles.filter(a => (a.status || 'menunggu_review') === 'menunggu_review').length;
+      document.getElementById('statPending').textContent = pendingCount;
+      document.getElementById('sidebarBadgePending').textContent = pendingCount;
       document.getElementById('statApproved').textContent = allArticles.filter(a => a.status === 'disetujui').length;
       document.getElementById('statRejected').textContent = allArticles.filter(a => a.status === 'ditolak').length;
+
+      // Hitung Leaderboard Kontributor
+      const authorMap = {};
+      const catMap = {};
+      allArticles.forEach(item => {
+        const authorName = (item.nama || 'Anonim').trim();
+        if (!authorMap[authorName]) {
+          authorMap[authorName] = { nama: authorName, total: 0, approved: 0, words: 0 };
+        }
+        authorMap[authorName].total += 1;
+        if (item.status === 'disetujui') authorMap[authorName].approved += 1;
+        authorMap[authorName].words += Number(item.jumlahKata || countWords(item.isi));
+
+        const cat = item.kategori || 'Lainnya';
+        catMap[cat] = (catMap[cat] || 0) + 1;
+      });
+
+      const sortedAuthors = Object.values(authorMap).sort((a, b) => b.total - a.total || b.words - a.words);
+      const leaderboardBody = document.getElementById('leaderboardBody');
+      leaderboardBody.innerHTML = sortedAuthors.length ? sortedAuthors.map((u, idx) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="px-6 py-3 font-bold">${idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`}</td>
+          <td class="px-6 py-3 font-semibold">${escapeHtml(u.nama)}</td>
+          <td class="px-6 py-3 text-center font-bold">${u.total}</td>
+          <td class="px-6 py-3 text-center text-emerald-600 dark:text-emerald-400 font-semibold">${u.approved}</td>
+          <td class="px-6 py-3 text-right text-slate-500">${u.words.toLocaleString('id-ID')} kata</td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400">Belum ada data kontributor.</td></tr>`;
+
+      // Distribusi Kategori
+      const categoryStatsList = document.getElementById('categoryStatsList');
+      const totalDocs = allArticles.length || 1;
+      categoryStatsList.innerHTML = Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([cat, count]) => {
+        const pct = Math.round((count / totalDocs) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-medium">
+              <span>${escapeHtml(cat)}</span>
+              <span class="text-slate-500">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-2 rounded-full bg-brand-600" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('') || `<p class="text-xs text-slate-400">Belum ada data kategori.</p>`;
     }
+
+    // Export CSV
+    function exportToCsv() {
+      if (!allArticles.length) {
+        showToast('Tidak ada data untuk diekspor.');
+        return;
+      }
+      const headers = ['Tanggal', 'Nama Penulis', 'Email', 'WhatsApp', 'Kategori', 'Judul', 'Jumlah Kata', 'Status', 'Catatan Redaksi', 'Link Foto'];
+      const rows = allArticles.map(a => [
+        formatDate(a.createdAt),
+        a.nama || '',
+        a.email || '',
+        a.whatsapp || '',
+        a.kategori || '',
+        a.judul || '',
+        a.jumlahKata || countWords(a.isi),
+        a.status || 'menunggu_review',
+        a.catatanRedaksi || '',
+        a.fotoUrl || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+      const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Naskah_Redaksi_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Laporan CSV berhasil diunduh!');
+    }
+    document.getElementById('btnExportCsvTop').addEventListener('click', exportToCsv);
+    document.getElementById('btnExportCsvMain').addEventListener('click', exportToCsv);
 
     function formatDate(timestamp) {
       if (!timestamp || !timestamp.toDate) return 'Baru saja';
@@ -430,12 +863,8 @@
     }
 
     function getStatusBadge(status) {
-      if (status === 'disetujui') {
-        return { text: 'Disetujui', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' };
-      }
-      if (status === 'ditolak') {
-        return { text: 'Ditolak', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' };
-      }
+      if (status === 'disetujui') return { text: 'Disetujui', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' };
+      if (status === 'ditolak') return { text: 'Ditolak', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' };
       return { text: 'Menunggu Review', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' };
     }
 
@@ -447,7 +876,8 @@
         const q = currentSearch.toLowerCase();
         const matchSearch = !q ||
           (item.judul && item.judul.toLowerCase().includes(q)) ||
-          (item.nama && item.nama.toLowerCase().includes(q));
+          (item.nama && item.nama.toLowerCase().includes(q)) ||
+          (item.catatanRedaksi && item.catatanRedaksi.toLowerCase().includes(q));
         return matchStatus && matchCat && matchSearch;
       });
 
@@ -461,6 +891,8 @@
 
       filtered.forEach(item => {
         const badge = getStatusBadge(item.status);
+        const words = item.jumlahKata || countWords(item.isi);
+        const readMins = Math.max(1, Math.ceil(words / 200));
         const card = document.createElement('article');
         card.className = "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between";
 
@@ -477,9 +909,10 @@
             </div>
 
             <div class="p-4 space-y-2">
-              <p class="text-[11px] text-slate-400">${formatDate(item.createdAt)} &bull; ${item.jumlahKata || 0} kata</p>
+              <p class="text-[11px] text-slate-400">${formatDate(item.createdAt)} &bull; ${words} kata (~${readMins} mnt baca)</p>
               <h3 class="font-bold text-base leading-snug line-clamp-2">${escapeHtml(item.judul)}</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">${escapeHtml(item.isi)}</p>
+              ${item.catatanRedaksi ? `<div class="mt-2 px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] truncate">📝 ${escapeHtml(item.catatanRedaksi)}</div>` : ''}
             </div>
           </div>
 
@@ -489,7 +922,7 @@
               <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.whatsapp || item.email)}</p>
             </div>
             <button type="button" class="open-modal-btn shrink-0 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
-              Baca &amp; Kelola
+              Buka Meja Editor
             </button>
           </div>
         `;
@@ -531,33 +964,85 @@
     });
 
     // =========================================================================
-    // 5. MODAL DETAIL, SALIN NASKAH & UPDATE STATUS
+    // 7. MODAL MEJA EDITOR, PRATINJAU, AI, WHATSAPP & AKSI
     // =========================================================================
     const articleModal = document.getElementById('articleModal');
+    const editCategoryInput = document.getElementById('editCategoryInput');
+    const editTitleInput = document.getElementById('editTitleInput');
+    const editBodyInput = document.getElementById('editBodyInput');
+    const editorialNoteInput = document.getElementById('editorialNoteInput');
+    const aiOutputBox = document.getElementById('aiOutputBox');
+
+    function updateModalPreviewData() {
+      const cat = editCategoryInput.value;
+      const title = editTitleInput.value;
+      const body = editBodyInput.value;
+      const words = countWords(body);
+      const readMins = Math.max(1, Math.ceil(words / 200));
+
+      document.getElementById('editWordCountLabel').textContent = words;
+      document.getElementById('modalReadTime').textContent = `~${readMins} mnt baca`;
+      document.getElementById('previewCat').textContent = cat;
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewBody').textContent = body;
+      document.getElementById('previewReadTime').textContent = `${words} kata (${readMins} menit baca)`;
+    }
+
+    editTitleInput.addEventListener('input', updateModalPreviewData);
+    editBodyInput.addEventListener('input', updateModalPreviewData);
+    editCategoryInput.addEventListener('change', updateModalPreviewData);
+
+    // Switch Mode Editor vs Pratinjau Artikel
+    const modeEditBtn = document.getElementById('modeEditBtn');
+    const modePreviewBtn = document.getElementById('modePreviewBtn');
+    const editorSubView = document.getElementById('editorSubView');
+    const previewSubView = document.getElementById('previewSubView');
+
+    modeEditBtn.addEventListener('click', () => {
+      modeEditBtn.className = "px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-xs transition";
+      modePreviewBtn.className = "px-3 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition";
+      editorSubView.classList.remove('hidden');
+      previewSubView.classList.add('hidden');
+    });
+
+    modePreviewBtn.addEventListener('click', () => {
+      updateModalPreviewData();
+      modePreviewBtn.className = "px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-xs transition";
+      modeEditBtn.className = "px-3 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition";
+      previewSubView.classList.remove('hidden');
+      editorSubView.classList.add('hidden');
+    });
 
     function openArticleModal(item) {
       activeArticle = item;
       const badge = getStatusBadge(item.status);
 
-      document.getElementById('modalCategory').textContent = item.kategori || 'Umum';
+      document.getElementById('modalCategoryBadge').textContent = item.kategori || 'Umum';
       const statusBadge = document.getElementById('modalStatusBadge');
       statusBadge.textContent = badge.text;
       statusBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${badge.cls}`;
       document.getElementById('modalDate').textContent = formatDate(item.createdAt);
 
-      document.getElementById('modalTitle').textContent = item.judul;
       document.getElementById('modalAuthor').textContent = item.nama;
       document.getElementById('modalEmail').textContent = item.email;
       document.getElementById('modalWa').textContent = item.whatsapp;
-      document.getElementById('modalWordCount').textContent = `${item.jumlahKata || 0} kata`;
 
-      // Format nomor WA ke link wa.me
-      const cleanWa = String(item.whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
-      document.getElementById('modalWaLink').href = `https://wa.me/${cleanWa}`;
+      editCategoryInput.value = item.kategori || 'Berita';
+      editTitleInput.value = item.judul || '';
+      editBodyInput.value = item.isi || '';
+      editorialNoteInput.value = item.catatanRedaksi || '';
+      document.getElementById('lastEditorBadge').textContent = item.dieditOleh ? `Oleh: ${item.dieditOleh}` : '';
 
       document.getElementById('modalImage').src = item.fotoUrl || '';
       document.getElementById('modalDownloadImgBtn').href = item.fotoUrl || '#';
-      document.getElementById('modalBody').textContent = item.isi;
+      document.getElementById('previewImage').src = item.fotoUrl || '';
+      document.getElementById('previewAuthor').textContent = item.nama;
+      document.getElementById('previewDate').textContent = formatDate(item.createdAt);
+
+      aiOutputBox.classList.add('hidden');
+      aiOutputBox.textContent = '';
+      modeEditBtn.click();
+      updateModalPreviewData();
 
       articleModal.classList.remove('hidden');
     }
@@ -567,35 +1052,125 @@
       activeArticle = null;
     });
 
-    // Tombol-tombol Salin
-    document.getElementById('btnCopyTitle').addEventListener('click', () => {
-      if (activeArticle) copyToClipboard(activeArticle.judul, 'Judul');
+    // Simpan Perubahan Naskah (Inline Edit)
+    document.getElementById('btnSaveEdits').addEventListener('click', async () => {
+      if (!activeArticle) return;
+      const newTitle = editTitleInput.value.trim();
+      const newBody = editBodyInput.value.trim();
+      const newCat = editCategoryInput.value;
+      if (!newTitle || !newBody) {
+        showToast('Judul dan isi naskah tidak boleh kosong.');
+        return;
+      }
+      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), {
+        judul: newTitle,
+        isi: newBody,
+        kategori: newCat,
+        jumlahKata: countWords(newBody),
+        dieditOleh: currentAdminEmail,
+        updatedAt: serverTimestamp()
+      });
+      document.getElementById('modalCategoryBadge').textContent = newCat;
+      showToast('Perubahan naskah berhasil disimpan!');
     });
 
-    document.getElementById('btnCopyBody').addEventListener('click', () => {
-      if (activeArticle) copyToClipboard(activeArticle.isi, 'Isi naskah');
+    // Simpan Catatan Redaksi
+    document.getElementById('btnSaveNote').addEventListener('click', async () => {
+      if (!activeArticle) return;
+      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), {
+        catatanRedaksi: editorialNoteInput.value.trim(),
+        dieditOleh: currentAdminEmail
+      });
+      showToast('Catatan internal redaksi disimpan!');
     });
 
-    document.getElementById('btnCopyImgUrl').addEventListener('click', () => {
-      if (activeArticle) copyToClipboard(activeArticle.fotoUrl, 'Link foto');
-    });
-
+    // Tombol-tombol Salin & Caption Sosmed
+    document.getElementById('btnCopyTitle').addEventListener('click', () => copyToClipboard(editTitleInput.value, 'Judul'));
+    document.getElementById('btnCopyBody').addEventListener('click', () => copyToClipboard(editBodyInput.value, 'Isi naskah'));
+    document.getElementById('btnCopyImgUrl').addEventListener('click', () => activeArticle && copyToClipboard(activeArticle.fotoUrl, 'URL Foto'));
     document.getElementById('btnCopyAll').addEventListener('click', () => {
       if (!activeArticle) return;
-      const fullText = `${activeArticle.judul}\n\nOleh: ${activeArticle.nama}\nKategori: ${activeArticle.kategori}\n\n${activeArticle.isi}`;
+      const fullText = `${editTitleInput.value}\n\nOleh: ${activeArticle.nama}\nKategori: ${editCategoryInput.value}\n\n${editBodyInput.value}`;
       copyToClipboard(fullText, 'Judul, penulis & isi naskah');
     });
+
+    document.getElementById('btnCopySocial').addEventListener('click', () => {
+      if (!activeArticle) return;
+      const sentences = editBodyInput.value.trim().split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+      const tags = defaultHashtagsInput.value.trim();
+      const caption = `📰 *${editTitleInput.value.toUpperCase()}*\n\n${sentences}\n\n✍️ Kontributor: ${activeArticle.nama}\n📂 Kategori: ${editCategoryInput.value}\n\n${tags}`;
+      copyToClipboard(caption, 'Caption media sosial');
+    });
+
+    // Smart WhatsApp Template
+    function openSmartWa(type) {
+      if (!activeArticle) return;
+      const cleanWa = String(activeArticle.whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
+      const note = editorialNoteInput.value.trim();
+      let msg = '';
+      if (type === 'approve') {
+        msg = `Assalamu'alaikum Kak *${activeArticle.nama}*,\n\nTerima kasih telah mengirimkan tulisan berjudul *"${editTitleInput.value}"*.\nNaskah Anda telah *DISETUJUI* oleh tim redaksi dan siap/telah dipublikasikan.\n\nSalam hangat,\nTim Redaksi`;
+      } else {
+        msg = `Assalamu'alaikum Kak *${activeArticle.nama}*,\n\nTerima kasih atas kiriman tulisan berjudul *"${editTitleInput.value}"*.\nSetelah ditinjau redaksi, naskah memerlukan sedikit perbaikan sebelum tayang${note ? `:\n\nCatatan: _${note}_` : '.'}\n\nMohon konfirmasinya ya Kak. Terima kasih.`;
+      }
+      window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+    document.getElementById('btnWaApprove').addEventListener('click', () => openSmartWa('approve'));
+    document.getElementById('btnWaRevision').addEventListener('click', () => openSmartWa('revision'));
+
+    // Asisten AI Redaksi (Gemini API)
+    async function runAiAssistant(mode) {
+      const apiKey = localStorage.getItem('redaksi_gemini_key');
+      if (!apiKey) {
+        aiOutputBox.classList.remove('hidden');
+        aiOutputBox.textContent = "⚠️ Gemini API Key belum diisi. Silakan buka menu 'Asisten AI & Template' di sidebar kiri untuk memasukkan API Key gratis Anda.";
+        return;
+      }
+
+      aiOutputBox.classList.remove('hidden');
+      aiOutputBox.textContent = "⏳ Sedang menganalisis naskah...";
+
+      const prompt = mode === 'headlines'
+        ? `Buatkan 3 alternatif judul berita jurnalistik yang menarik, ringkas, dan ramah SEO dalam Bahasa Indonesia untuk naskah berikut (tulis langsung poin 1-3 tanpa pembuka):\n\nJudul asli: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`
+        : `Buatkan ringkasan pembuka (lead/excerpt) maksimal 2 kalimat yang padat dan menarik dalam Bahasa Indonesia untuk deskripsi SEO berita berikut:\n\nJudul: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`;
+
+      try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error?.message || 'Gagal menghubungi API Gemini.');
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Tidak ada respons.';
+        aiOutputBox.textContent = reply.trim();
+      } catch (err) {
+        aiOutputBox.textContent = `❌ Error: ${err.message}`;
+      }
+    }
+    document.getElementById('btnAiHeadlines').addEventListener('click', () => runAiAssistant('headlines'));
+    document.getElementById('btnAiSummary').addEventListener('click', () => runAiAssistant('summary'));
 
     // Aksi Setujui / Tolak / Hapus
     document.getElementById('btnApproveDoc').addEventListener('click', async () => {
       if (!activeArticle) return;
-      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), { status: "disetujui" });
+      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), {
+        status: "disetujui",
+        dieditOleh: currentAdminEmail
+      });
+      document.getElementById('modalStatusBadge').textContent = 'Disetujui';
+      document.getElementById('modalStatusBadge').className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
       showToast("Naskah berhasil disetujui!");
     });
 
     document.getElementById('btnRejectDoc').addEventListener('click', async () => {
       if (!activeArticle) return;
-      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), { status: "ditolak" });
+      await updateDoc(doc(db, "kiriman_berita", activeArticle.id), {
+        status: "ditolak",
+        dieditOleh: currentAdminEmail
+      });
+      document.getElementById('modalStatusBadge').textContent = 'Ditolak';
+      document.getElementById('modalStatusBadge').className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300';
       showToast("Naskah ditandai ditolak.");
     });
 
