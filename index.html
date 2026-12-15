@@ -6,7 +6,7 @@
   <title>Kirim Berita & Artikel — Redaksi Kontributor</title>
   <meta name="description" content="Portal pengiriman berita, liputan daerah, kegiatan sekolah, dan artikel opini.">
   
-  <!-- Tailwind CSS (Ringan & Modern) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -36,7 +36,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Custom scrollbar & transisi halus */
     body { font-family: 'Inter', sans-serif; }
     .glass-card {
       backdrop-filter: blur(12px);
@@ -46,7 +45,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
 
-  <!-- Header / Navbar -->
+  <!-- Header -->
   <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -61,9 +60,7 @@
 
       <!-- Tombol Dark/Light Mode -->
       <button id="themeToggle" type="button" aria-label="Ubah Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-        <!-- Sun Icon -->
         <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-        <!-- Moon Icon -->
         <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
       </button>
     </div>
@@ -72,11 +69,11 @@
   <!-- Main Content -->
   <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex-grow">
     
-    <!-- Banner Info Singkat -->
+    <!-- Banner Info -->
     <div class="mb-6 p-4 rounded-2xl bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800/40 flex items-start gap-3">
       <svg class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
       <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-        Pastikan naskah memiliki panjang minimal <strong>200 kata</strong> dan dilengkapi foto pendukung asli (maksimal <strong>10 MB</strong>). Draf tulisan Anda tersimpan otomatis di peramban agar tidak hilang saat halaman tertutup.
+        Pastikan naskah memiliki panjang minimal <strong>200 kata</strong> dan dilengkapi foto pendukung asli (maksimal <strong>10 MB</strong>). Draf tulisan tersimpan otomatis di peramban agar tidak hilang.
       </div>
     </div>
 
@@ -92,21 +89,18 @@
           </h2>
           
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Nama -->
             <div>
               <label for="nama" class="block text-sm font-medium mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
               <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required
                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
             </div>
 
-            <!-- Email -->
             <div>
               <label for="email" class="block text-sm font-medium mb-1.5">Alamat Email <span class="text-rose-500">*</span></label>
               <input type="email" id="email" name="email" placeholder="nama@email.com" required
                 class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm">
             </div>
 
-            <!-- WhatsApp -->
             <div>
               <label for="whatsapp" class="block text-sm font-medium mb-1.5">No. WhatsApp <span class="text-rose-500">*</span></label>
               <input type="tel" id="whatsapp" name="whatsapp" placeholder="081234567890" required
@@ -125,7 +119,6 @@
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <!-- Kategori -->
             <div>
               <label for="kategori" class="block text-sm font-medium mb-1.5">Kategori Tulisan <span class="text-rose-500">*</span></label>
               <select id="kategori" name="kategori" required
@@ -138,7 +131,6 @@
               </select>
             </div>
 
-            <!-- Judul -->
             <div class="md:col-span-2">
               <label for="judul" class="block text-sm font-medium mb-1.5">Judul Tulisan <span class="text-rose-500">*</span></label>
               <input type="text" id="judul" name="judul" placeholder="Tulis judul yang menarik dan informatif..." required
@@ -146,7 +138,6 @@
             </div>
           </div>
 
-          <!-- Isi Tulisan -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label for="isi" class="block text-sm font-medium">Isi / Detail Tulisan <span class="text-rose-500">*</span></label>
@@ -157,7 +148,7 @@
             <textarea id="isi" name="isi" rows="9" placeholder="Tuliskan berita atau artikel lengkap Anda di sini (minimal 200 kata)..." required
               class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm leading-relaxed"></textarea>
             <div class="flex justify-between items-center mt-1.5 text-xs text-slate-400">
-              <span id="draftStatus">Draf otomatis aktif</span>
+              <span>Draf otomatis aktif</span>
               <button type="button" id="clearDraftBtn" class="text-rose-500 hover:underline hidden">Hapus draf tersimpan</button>
             </div>
           </div>
@@ -175,7 +166,6 @@
           <div id="dropZone" class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-500 rounded-2xl p-6 text-center transition cursor-pointer bg-slate-50/50 dark:bg-slate-800/30">
             <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
             
-            <!-- Placeholder Upload -->
             <div id="uploadPlaceholder" class="space-y-2 pointer-events-none">
               <div class="w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
@@ -184,7 +174,6 @@
               <p class="text-xs text-slate-400">Format JPG, PNG, atau WEBP (Maksimal 10 MB)</p>
             </div>
 
-            <!-- Preview Gambar -->
             <div id="previewContainer" class="hidden space-y-3">
               <img id="imagePreview" src="" alt="Pratinjau Foto" class="max-h-64 mx-auto rounded-xl object-contain shadow-md">
               <div class="flex items-center justify-center gap-3 text-xs">
@@ -200,7 +189,7 @@
         <!-- Progress Bar Upload -->
         <div id="progressWrapper" class="hidden space-y-1.5">
           <div class="flex justify-between text-xs font-medium">
-            <span id="progressLabel">Mengunggah foto ke server...</span>
+            <span id="progressLabel">Mengunggah foto...</span>
             <span id="progressPercent">0%</span>
           </div>
           <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
@@ -230,11 +219,10 @@
     &copy; <span id="yearNow"></span> Redaksi Portal Berita &bull; Ditenagai oleh Firebase &amp; GitHub Pages
   </footer>
 
-  <!-- Firebase Modular SDK v10 (Hanya memuat modul yang dibutuhkan agar ringan) -->
+  <!-- Firebase Firestore SDK v10 (Tanpa Storage agar 100% Gratis di Spark Plan) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-    import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
     // =========================================================================
     // 1. KONFIGURASI FIREBASE (GANTI DENGAN KONFIGURASI PROJECT FIREBASE ANDA)
@@ -248,19 +236,23 @@
       appId: "1:475953992906:web:7a65d2f80f949dc225d033"
     };
 
-    // Inisialisasi Firebase
+    // =========================================================================
+    // 2. KONFIGURASI CLOUDINARY GRATIS (UNTUK UPLOAD FOTO)
+    // =========================================================================
+    const CLOUDINARY_CLOUD_NAME = "dzl3nsk5"; // Contoh: "jsitlampung"
+    const CLOUDINARY_UPLOAD_PRESET = "berita_jsitlampung"; // Contoh: "berita_preset"
+
+    // Inisialisasi Firestore
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const storage = getStorage(app);
 
     // =========================================================================
-    // 2. PENGATURAN TEMA (DARK / LIGHT MODE)
+    // 3. PENGATURAN TEMA (DARK / LIGHT MODE)
     // =========================================================================
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
     document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-    // Deteksi preferensi sistem atau localStorage
     if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
       htmlEl.classList.add('dark');
     } else {
@@ -273,7 +265,7 @@
     });
 
     // =========================================================================
-    // 3. PENGHITUNG KATA & AUTO-SAVE DRAF
+    // 4. PENGHITUNG KATA & AUTO-SAVE DRAF
     // =========================================================================
     const form = document.getElementById('beritaForm');
     const isiInput = document.getElementById('isi');
@@ -297,7 +289,6 @@
       }
     }
 
-    // Muat draf dari localStorage saat halaman dibuka
     function loadDraft() {
       let hasDraft = false;
       draftFields.forEach(id => {
@@ -311,7 +302,6 @@
       updateWordCounter();
     }
 
-    // Simpan draf setiap kali user mengetik
     draftFields.forEach(id => {
       document.getElementById(id).addEventListener('input', (e) => {
         localStorage.setItem(`draft_berita_${id}`, e.target.value);
@@ -332,7 +322,7 @@
     loadDraft();
 
     // =========================================================================
-    // 4. PREVIEW & VALIDASI GAMBAR (MAKS 10MB)
+    // 5. PREVIEW & VALIDASI GAMBAR (MAKS 10MB)
     // =========================================================================
     const fotoInput = document.getElementById('foto');
     const uploadPlaceholder = document.getElementById('uploadPlaceholder');
@@ -383,13 +373,11 @@
     });
 
     // =========================================================================
-    // 5. HELPER STATUS NOTIFIKASI
+    // 6. HELPER STATUS NOTIFIKASI
     // =========================================================================
     const statusBox = document.getElementById('statusBox');
 
     function showStatus(message, type = 'success') {
-      statusBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-blue-50', 'text-blue-700', 'border-blue-200');
-      
       if (type === 'success') {
         statusBox.className = "p-4 rounded-2xl text-sm font-medium flex items-center gap-3 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
       } else if (type === 'error') {
@@ -402,7 +390,7 @@
     }
 
     // =========================================================================
-    // 6. PENGIRIMAN DATA KE FIREBASE STORAGE & CLOUD FIRESTORE
+    // 7. UPLOAD KE CLOUDINARY + SIMPAN KE FIRESTORE
     // =========================================================================
     const btnSubmit = document.getElementById('btnSubmit');
     const btnText = document.getElementById('btnText');
@@ -426,6 +414,40 @@
       }
     }
 
+    function uploadToCloudinary(file) {
+      return new Promise((resolve, reject) => {
+        const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+        const xhr = new XMLHttpRequest();
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+        formData.append('folder', 'kiriman_berita');
+
+        xhr.open('POST', url, true);
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            progressBar.style.width = `${percent}%`;
+            progressPercent.textContent = `${percent}%`;
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const response = JSON.parse(xhr.responseText);
+            resolve(response.secure_url); // URL publik yang bisa langsung dibuka editor
+          } else {
+            const errResp = JSON.parse(xhr.responseText || '{}');
+            reject(new Error(errResp.error?.message || 'Gagal mengunggah gambar ke server.'));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error('Koneksi terputus saat mengunggah gambar.'));
+        xhr.send(formData);
+      });
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       statusBox.classList.add('hidden');
@@ -438,7 +460,6 @@
       const isi = isiInput.value.trim();
       const file = fotoInput.files[0];
 
-      // Validasi menyeluruh
       if (!nama || !email || !whatsapp || !kategori || !judul || !isi) {
         showStatus('Harap lengkapi semua kolom yang wajib diisi.', 'error');
         return;
@@ -462,31 +483,10 @@
       progressLabel.textContent = 'Mengunggah foto pendukung...';
 
       try {
-        // Buat nama file unik agar tidak saling menimpa di Firebase Storage
-        const cleanFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const storagePath = `berita_uploads/${Date.now()}_${cleanFileName}`;
-        const storageRef = ref(storage, storagePath);
+        // 1. Upload foto ke Cloudinary (Gratis)
+        const fotoUrl = await uploadToCloudinary(file);
 
-        // Upload foto dengan indikator persentase real-time
-        const uploadTask = uploadBytesResumable(storageRef, file);
-
-        const fotoUrl = await new Promise((resolve, reject) => {
-          uploadTask.on(
-            'state_changed',
-            (snapshot) => {
-              const progress = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-              progressBar.style.width = `${progress}%`;
-              progressPercent.textContent = `${progress}%`;
-            },
-            (error) => reject(error),
-            async () => {
-              const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-              resolve(downloadURL);
-            }
-          );
-        });
-
-        // Simpan metadata & naskah ke Cloud Firestore
+        // 2. Simpan metadata & naskah ke Cloud Firestore (Gratis di Spark Plan)
         progressLabel.textContent = 'Menyimpan naskah ke database...';
         await addDoc(collection(db, "kiriman_berita"), {
           nama,
@@ -497,7 +497,6 @@
           isi,
           jumlahKata: countWords(isi),
           fotoUrl,
-          storagePath,
           status: "menunggu_review",
           createdAt: serverTimestamp()
         });
