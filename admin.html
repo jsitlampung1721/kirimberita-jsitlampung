@@ -31,7 +31,7 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter & Merriweather (untuk Mode Baca Fokus) -->
+  <!-- Google Fonts: Inter & Merriweather -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
@@ -43,7 +43,6 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
-    /* Transisi halus sidebar */
     .sidebar-transition {
       transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -103,7 +102,7 @@
     <!-- SIDEBAR MENU SAMPING -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sidebar-transition -translate-x-full lg:translate-x-0 shrink-0">
       
-      <!-- Bagian Atas Sidebar: Logo + Tombol Ciutkan -->
+      <!-- Bagian Atas Sidebar -->
       <div>
         <div class="h-16 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-3 overflow-hidden">
@@ -112,23 +111,21 @@
             </div>
             <div class="sidebar-label whitespace-nowrap">
               <span class="font-bold text-sm tracking-tight block leading-none">Meja Redaksi</span>
-              <span class="text-[11px] text-slate-400 mt-0.5 block">Admin Portal Pro</span>
+              <span class="text-[11px] text-slate-400 mt-0.5 block">Admin Portal Pro v2</span>
             </div>
           </div>
 
-          <!-- Tombol Perlebar / Ciutkan (Desktop) -->
           <button id="collapseSidebarBtn" type="button" title="Perlebar / Ciutkan Menu"
             class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
             <svg id="collapseIcon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg>
           </button>
 
-          <!-- Tombol Tutup (Mobile) -->
           <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
-        <!-- Daftar Navigasi Utama -->
+        <!-- Navigasi Utama -->
         <nav class="p-3 space-y-1.5">
           <button type="button" data-tab="naskah" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 transition group" title="Naskah Masuk">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -141,9 +138,14 @@
             <span class="sidebar-label whitespace-nowrap text-left">Statistik &amp; Rekap</span>
           </button>
 
-          <button type="button" data-tab="ai_settings" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Asisten AI & Template">
+          <button type="button" data-tab="sop_template" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Template WA & SOP Redaksi">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            <span class="sidebar-label whitespace-nowrap text-left">Template WA &amp; SOP</span>
+          </button>
+
+          <button type="button" data-tab="ai_settings" class="nav-tab-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Asisten AI & Tagar">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            <span class="sidebar-label whitespace-nowrap text-left">Asisten AI &amp; Template</span>
+            <span class="sidebar-label whitespace-nowrap text-left">Asisten AI &amp; Tagar</span>
           </button>
 
           <a href="index.html" target="_blank" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" title="Buka Form Pengirim">
@@ -153,13 +155,15 @@
         </nav>
       </div>
 
-      <!-- Bagian Bawah Sidebar: Profil Admin & Logout -->
+      <!-- Bagian Bawah Sidebar -->
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex items-center gap-2.5 overflow-hidden">
           <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center text-xs font-bold shrink-0" id="adminAvatar">ED</div>
           <div class="sidebar-label overflow-hidden">
             <p class="text-xs font-semibold truncate" id="adminEmailLabel">editor@redaksi</p>
-            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">● Online</p>
+            <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> Online
+            </p>
           </div>
         </div>
 
@@ -177,7 +181,6 @@
       <!-- Top Bar -->
       <header class="sticky top-0 z-20 h-16 bg-white/80 dark:bg-slate-900/80 glass-card border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <!-- Tombol Hamburger Mobile -->
           <button id="openMobileSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
           </button>
@@ -200,7 +203,7 @@
       <!-- =================================================================== -->
       <!-- TAB 1: NASKAH MASUK                                                 -->
       <!-- =================================================================== -->
-      <section id="tab-naskah" class="tab-panel p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+      <section id="tab-naskah" class="tab-panel p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-5">
         
         <!-- Statistik Ringkas -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -231,8 +234,14 @@
             <button data-status="ditolak" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition">Ditolak</button>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2">
-            <select id="categoryFilter" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium outline-none">
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <select id="methodFilter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium outline-none">
+              <option value="all">Semua Metode</option>
+              <option value="input_manual">Input Manual</option>
+              <option value="upload_dokumen">Lampiran Word/PDF</option>
+            </select>
+
+            <select id="categoryFilter" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium outline-none">
               <option value="all">Semua Kategori</option>
               <option value="Berita">Berita</option>
               <option value="Daerah">Daerah</option>
@@ -240,8 +249,30 @@
               <option value="Artikel">Artikel</option>
             </select>
 
-            <input type="search" id="searchInput" placeholder="Cari judul, penulis, atau catatan..."
-              class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-brand-500 min-w-[230px]">
+            <input type="search" id="searchInput" placeholder="Cari judul, penulis, catatan..."
+              class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-brand-500 min-w-[200px] flex-grow">
+          </div>
+        </div>
+
+        <!-- Bar Aksi Massal (Bulk Actions) -->
+        <div id="bulkActionBar" class="hidden p-3.5 rounded-2xl bg-brand-600 text-white flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-brand-500/20">
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <input type="checkbox" id="selectAllCheckbox" class="w-4 h-4 rounded accent-white cursor-pointer">
+            <span><span id="selectedCountLabel">0</span> naskah dipilih</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnBulkApprove" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold transition">
+              Setujui Terpilih
+            </button>
+            <button type="button" id="btnBulkReject" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs font-semibold transition">
+              Tolak Terpilih
+            </button>
+            <button type="button" id="btnBulkDelete" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition">
+              Hapus Terpilih
+            </button>
+            <button type="button" id="btnCancelBulk" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-semibold transition">
+              Batal
+            </button>
           </div>
         </div>
 
@@ -260,13 +291,13 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 2: STATISTIK & REKAP KONTRIBUTOR (LEADERBOARD + EXPORT)         -->
+      <!-- TAB 2: STATISTIK & REKAP KONTRIBUTOR                                -->
       <!-- =================================================================== -->
       <section id="tab-kontributor" class="tab-panel hidden p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800">
           <div>
             <h3 class="text-lg font-bold">Leaderboard &amp; Rekap Kontributor</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Peringkat penulis paling aktif dan distribusi kategori naskah masuk.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Peringkat penulis paling aktif, metode pengiriman, dan distribusi kategori naskah masuk.</p>
           </div>
           <button id="btnExportCsvMain" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-md shadow-emerald-500/20 transition inline-flex items-center gap-2 self-start">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
@@ -275,7 +306,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Tabel Leaderboard Penulis -->
           <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
               <h4 class="font-bold text-sm">Top Kontributor Aktif</h4>
@@ -296,16 +326,82 @@
             </div>
           </div>
 
-          <!-- Distribusi Kategori -->
-          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
-            <h4 class="font-bold text-sm">Distribusi Kategori</h4>
-            <div id="categoryStatsList" class="space-y-3"></div>
+          <div class="space-y-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+              <h4 class="font-bold text-sm">Distribusi Kategori</h4>
+              <div id="categoryStatsList" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+              <h4 class="font-bold text-sm">Metode Pengiriman Naskah</h4>
+              <div id="methodStatsList" class="space-y-3"></div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 3: PENGATURAN ASISTEN AI & TEMPLATE                             -->
+      <!-- TAB 3: TEMPLATE WA & SOP REDAKSI                                    -->
+      <!-- =================================================================== -->
+      <section id="tab-sop_template" class="tab-panel hidden p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Kustomisasi Template Pesan WA -->
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-5">
+            <div>
+              <h3 class="text-base font-bold">Template Notifikasi WhatsApp Otomatis</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Gunakan variabel <code>{nama}</code>, <code>{judul}</code>, <code>{link_tayang}</code>, dan <code>{catatan}</code>. Template tersimpan otomatis di browser Anda.
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-emerald-600 dark:text-emerald-400">Template Pesan "WA Kabar Terbit"</label>
+              <textarea id="waApproveTplInput" rows="5" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-amber-600 dark:text-amber-400">Template Pesan "WA Minta Revisi"</label>
+              <textarea id="waRevisionTplInput" rows="5" class="w-full p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button type="button" id="btnResetWaTpl" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold transition">
+                Reset Bawaan
+              </button>
+              <button type="button" id="btnSaveWaTpl" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                Simpan Template WA
+              </button>
+            </div>
+          </div>
+
+          <!-- Panduan SOP Kurasi Redaksi -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 space-y-4">
+            <h4 class="font-bold text-sm">Checklist Kelayakan Berita</h4>
+            <ul class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">1</span>
+                <span><strong>Unsur 5W+1H Lengkap:</strong> Memuat nama kegiatan, waktu, tempat, dan pihak yang terlibat secara jelas.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">2</span>
+                <span><strong>Panjang Ideal:</strong> Minimal 200 kata dengan paragraf pendek (3–4 baris per paragraf) agar nyaman dibaca di ponsel.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">3</span>
+                <span><strong>Kualitas Visual:</strong> Foto tajam, landscape (mendatar) lebih diutamakan untuk thumbnail utama portal.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">4</span>
+                <span><strong>Link Tayang:</strong> Setelah terbit di CMS, simpan URL-nya di Meja Editor lalu klik <em>WA Kabar Terbit</em> agar kontributor bisa ikut membagikan.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: PENGATURAN ASISTEN AI & TAGAR                                -->
       <!-- =================================================================== -->
       <section id="tab-ai_settings" class="tab-panel hidden p-4 sm:p-6 lg:p-8 max-w-4xl w-full mx-auto space-y-6">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-6">
@@ -313,7 +409,7 @@
             <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">Integrasi Opsional (Gratis)</span>
             <h3 class="text-lg font-bold mt-2">Konfigurasi Asisten AI Redaksi (Gemini API)</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Masukkan API Key gratis dari Google AI Studio untuk mengaktifkan tombol <strong>Saran Judul SEO</strong>, <strong>Ringkasan Lead</strong>, dan <strong>Cek Ejaan (PUEBI)</strong> langsung saat menyunting naskah. Kunci disimpan aman hanya di browser Anda (<code>localStorage</code>).
+              Masukkan API Key gratis dari Google AI Studio untuk mengaktifkan tombol <strong>Saran 3 Judul SEO</strong>, <strong>Ringkas Lead</strong>, dan <strong>Cek Ejaan (EYD/PUEBI)</strong> langsung di Meja Editor. Kunci disimpan aman hanya di browser Anda (<code>localStorage</code>).
             </p>
           </div>
 
@@ -346,7 +442,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL MEJA KERJA EDITOR (BACA FOKUS, EDIT, AI, WA, SOSMED, CATATAN)     -->
+  <!-- MODAL MEJA KERJA EDITOR                                                 -->
   <!-- ======================================================================= -->
   <div id="articleModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 w-full max-w-5xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto max-h-[94vh] flex flex-col">
@@ -356,12 +452,12 @@
         <div class="flex items-center gap-2 flex-wrap">
           <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 text-xs font-semibold"></span>
           <span id="modalStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+          <span id="modalMethodBadge" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold"></span>
           <span id="modalReadTime" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium"></span>
           <span id="modalDate" class="text-xs text-slate-400"></span>
         </div>
 
         <div class="flex items-center gap-2">
-          <!-- Switch Mode: Editor vs Pratinjau Portal -->
           <div class="bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl flex text-xs font-semibold">
             <button type="button" id="modeEditBtn" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-xs transition">Mode Editor</button>
             <button type="button" id="modePreviewBtn" class="px-3 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition">Pratinjau Artikel</button>
@@ -374,12 +470,10 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-grow">
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-grow">
         
-        <!-- =============================================================== -->
-        <!-- SUB-VIEW A: MODE EDITOR LENGKAP                                 -->
-        <!-- =============================================================== -->
-        <div id="editorSubView" class="space-y-6">
+        <!-- SUB-VIEW A: MODE EDITOR LENGKAP -->
+        <div id="editorSubView" class="space-y-5">
           
           <!-- Info Penulis & Kontak Cepat -->
           <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs">
@@ -398,10 +492,10 @@
             </div>
           </div>
 
-          <!-- Grid 2 Kolom: Kiri (Edit Naskah) | Kanan (Foto, AI & Catatan Redaksi) -->
+          <!-- Grid 2 Kolom -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
-            <!-- Kolom Kiri (2/3): Form Edit Judul, Kategori & Isi -->
+            <!-- Kolom Kiri (2/3): Edit Naskah & Link Tayang -->
             <div class="lg:col-span-2 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -425,28 +519,50 @@
                   <div class="flex flex-wrap gap-1.5">
                     <button type="button" id="btnCopyTitle" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-semibold transition">Salin Judul</button>
                     <button type="button" id="btnCopyBody" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-[11px] font-semibold transition">Salin Isi</button>
-                    <button type="button" id="btnCopySocial" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 text-[11px] font-semibold transition">Salin Caption Sosmed</button>
+                    <button type="button" id="btnCopySocial" class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 text-[11px] font-semibold transition">Caption Sosmed</button>
                     <button type="button" id="btnCopyAll" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white hover:bg-brand-700 text-[11px] font-semibold transition">Salin Semua</button>
                   </div>
                 </div>
-                <textarea id="editBodyInput" rows="13" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                <textarea id="editBodyInput" rows="12" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 text-sm leading-relaxed outline-none focus:ring-2 focus:ring-brand-500"></textarea>
               </div>
 
-              <div class="flex justify-end">
-                <button type="button" id="btnSaveEdits" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
-                  Simpan Perubahan Naskah
-                </button>
+              <!-- Input Link Artikel Setelah Tayang -->
+              <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/40 space-y-2">
+                <label for="publishedUrlInput" class="block text-xs font-bold text-emerald-800 dark:text-emerald-300">Link Berita Sudah Tayang (Opsional)</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="url" id="publishedUrlInput" placeholder="https://jsitlampung.or.id/judul-berita-tayang..."
+                    class="flex-1 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 text-xs outline-none">
+                  <button type="button" id="btnSaveEdits" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition shrink-0">
+                    Simpan Naskah &amp; Link
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Kolom Kanan (1/3): Foto, Asisten AI, Catatan Internal -->
+            <!-- Kolom Kanan (1/3): Lampiran Dokumen, Foto, AI & Catatan -->
             <div class="space-y-4">
               
+              <!-- Box Lampiran File Word/PDF Asli (Muncul jika ada dokumenUrl) -->
+              <div id="docAttachmentBox" class="hidden p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/50 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-blue-800 dark:text-blue-300">Lampiran Dokumen Asli</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">FILE</span>
+                </div>
+                <p id="modalDocName" class="text-xs text-slate-600 dark:text-slate-300 truncate font-medium"></p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <a id="modalDownloadDocBtn" href="#" target="_blank" download class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-center text-[11px] font-semibold hover:bg-blue-700 transition">
+                    Unduh Dokumen
+                  </a>
+                  <button id="btnCopyDocUrl" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 text-[11px] font-semibold hover:bg-blue-100 transition">
+                    Salin Link File
+                  </button>
+                </div>
+              </div>
+
               <!-- Foto Pendukung -->
               <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
                 <span class="text-xs font-semibold block">Foto Pendukung</span>
-                <img id="modalImage" src="" alt="Foto Pendukung" class="w-full h-40 object-cover rounded-xl bg-slate-200 dark:bg-slate-800">
+                <img id="modalImage" src="" alt="Foto Pendukung" class="w-full h-36 object-cover rounded-xl bg-slate-200 dark:bg-slate-800">
                 <div class="grid grid-cols-2 gap-2">
                   <a id="modalDownloadImgBtn" href="#" target="_blank" download class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-[11px] font-semibold hover:bg-slate-100 transition">
                     Buka / Unduh
@@ -459,18 +575,19 @@
 
               <!-- Asisten AI Redaksi -->
               <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                    Asisten AI Redaksi
-                  </span>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" id="btnAiHeadlines" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
-                    Saran 3 Judul
+                <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                  Asisten AI Redaksi
+                </span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="btnAiHeadlines" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
+                    3 Judul
                   </button>
-                  <button type="button" id="btnAiSummary" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
-                    Ringkas / Lead
+                  <button type="button" id="btnAiSummary" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
+                    Lead SEO
+                  </button>
+                  <button type="button" id="btnAiProofread" class="px-2 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold hover:bg-indigo-100 transition">
+                    Cek EYD
                   </button>
                 </div>
                 <div id="aiOutputBox" class="hidden p-2.5 rounded-xl bg-white dark:bg-slate-900 text-xs leading-relaxed whitespace-pre-line border border-indigo-100 dark:border-indigo-900 max-h-40 overflow-y-auto"></div>
@@ -482,7 +599,7 @@
                   <label for="editorialNoteInput" class="text-xs font-bold text-amber-800 dark:text-amber-300">Catatan Internal Redaksi</label>
                   <span id="lastEditorBadge" class="text-[10px] text-slate-400"></span>
                 </div>
-                <textarea id="editorialNoteInput" rows="2" placeholder="Contoh: Foto sudah oke, menunggu jadwal tayang besok pagi..."
+                <textarea id="editorialNoteInput" rows="2" placeholder="Catatan koordinasi tim redaksi..."
                   class="w-full p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 text-xs outline-none"></textarea>
                 <button type="button" id="btnSaveNote" class="w-full py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-semibold transition">
                   Simpan Catatan
@@ -493,9 +610,7 @@
           </div>
         </div>
 
-        <!-- =============================================================== -->
-        <!-- SUB-VIEW B: PRATINJAU ARTIKEL PORTAL BERITA (READER MODE)        -->
-        <!-- =============================================================== -->
+        <!-- SUB-VIEW B: PRATINJAU ARTIKEL PORTAL BERITA -->
         <div id="previewSubView" class="hidden max-w-2xl mx-auto py-4 space-y-6">
           <div class="space-y-3">
             <span id="previewCat" class="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-semibold"></span>
@@ -518,7 +633,7 @@
 
       </div>
 
-      <!-- Modal Footer (Aksi Persetujuan & Hapus) -->
+      <!-- Modal Footer -->
       <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <button id="btnDeleteDoc" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-semibold transition">
           Hapus Permanen
@@ -541,13 +656,12 @@
   <!-- Toast Notifikasi -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl transition-all"></div>
 
-  <!-- Firebase SDK v10 (Auth + Firestore) -->
+  <!-- Firebase SDK v10 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Konfigurasi Firebase Project Anda
     const firebaseConfig = {
       apiKey: "AIzaSyAQXjs8zjeD0DRS3mkBmuf8B6obsxiYuIQ",
       authDomain: "kirim-berita-jsit-lampung.firebaseapp.com",
@@ -621,11 +735,11 @@
     closeMobileSidebarBtn.addEventListener('click', closeMobileSidebar);
     mobileBackdrop.addEventListener('click', closeMobileSidebar);
 
-    // Tab Navigation
     const pageTitles = {
       naskah: 'Naskah Masuk',
       kontributor: 'Statistik & Rekap Kontributor',
-      ai_settings: 'Asisten AI & Template'
+      sop_template: 'Template WA & SOP Redaksi',
+      ai_settings: 'Asisten AI & Tagar'
     };
 
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -665,15 +779,22 @@
     }
 
     // =========================================================================
-    // 4. PENGATURAN AI & TAGAR (LOCALSTORAGE)
+    // 4. PENGATURAN AI, TAGAR & TEMPLATE WA (LOCALSTORAGE)
     // =========================================================================
+    const DEFAULT_WA_APPROVE = "Assalamu'alaikum Kak {nama},\n\nTerima kasih telah mengirimkan tulisan berjudul *\"{judul}\"*.\nNaskah Anda telah *DISETUJUI* oleh tim redaksi.{link_tayang}\n\nSalam hangat,\nTim Redaksi";
+    const DEFAULT_WA_REVISION = "Assalamu'alaikum Kak {nama},\n\nTerima kasih atas kiriman tulisan berjudul *\"{judul}\"*.\nSetelah ditinjau redaksi, naskah memerlukan sedikit perbaikan sebelum tayang{catatan}\n\nMohon konfirmasinya ya Kak. Terima kasih.";
+
     const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
     const defaultHashtagsInput = document.getElementById('defaultHashtagsInput');
+    const waApproveTplInput = document.getElementById('waApproveTplInput');
+    const waRevisionTplInput = document.getElementById('waRevisionTplInput');
 
     geminiApiKeyInput.value = localStorage.getItem('redaksi_gemini_key') || '';
     if (localStorage.getItem('redaksi_hashtags')) {
       defaultHashtagsInput.value = localStorage.getItem('redaksi_hashtags');
     }
+    waApproveTplInput.value = localStorage.getItem('redaksi_wa_approve') || DEFAULT_WA_APPROVE;
+    waRevisionTplInput.value = localStorage.getItem('redaksi_wa_revision') || DEFAULT_WA_REVISION;
 
     document.getElementById('btnSaveAiKey').addEventListener('click', () => {
       localStorage.setItem('redaksi_gemini_key', geminiApiKeyInput.value.trim());
@@ -683,6 +804,20 @@
     document.getElementById('btnSaveHashtags').addEventListener('click', () => {
       localStorage.setItem('redaksi_hashtags', defaultHashtagsInput.value.trim());
       showToast('Tagar media sosial berhasil disimpan!');
+    });
+
+    document.getElementById('btnSaveWaTpl').addEventListener('click', () => {
+      localStorage.setItem('redaksi_wa_approve', waApproveTplInput.value);
+      localStorage.setItem('redaksi_wa_revision', waRevisionTplInput.value);
+      showToast('Template WhatsApp berhasil disimpan!');
+    });
+
+    document.getElementById('btnResetWaTpl').addEventListener('click', () => {
+      waApproveTplInput.value = DEFAULT_WA_APPROVE;
+      waRevisionTplInput.value = DEFAULT_WA_REVISION;
+      localStorage.removeItem('redaksi_wa_approve');
+      localStorage.removeItem('redaksi_wa_revision');
+      showToast('Template WhatsApp dikembalikan ke bawaan.');
     });
 
     // =========================================================================
@@ -733,11 +868,14 @@
     document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
 
     // =========================================================================
-    // 6. REAL-TIME LISTENER FIRESTORE, STATISTIK & EXPORT CSV
+    // 6. REAL-TIME LISTENER FIRESTORE, STATISTIK, BULK & EXPORT CSV
     // =========================================================================
     let allArticles = [];
+    let currentFilteredArticles = [];
+    let selectedIds = new Set();
     let currentStatusFilter = 'all';
     let currentCategoryFilter = 'all';
+    let currentMethodFilter = 'all';
     let currentSearch = '';
     let activeArticle = null;
 
@@ -775,9 +913,10 @@
       document.getElementById('statApproved').textContent = allArticles.filter(a => a.status === 'disetujui').length;
       document.getElementById('statRejected').textContent = allArticles.filter(a => a.status === 'ditolak').length;
 
-      // Hitung Leaderboard Kontributor
       const authorMap = {};
       const catMap = {};
+      const methodMap = { 'Input Manual': 0, 'Lampiran Word/PDF': 0 };
+
       allArticles.forEach(item => {
         const authorName = (item.nama || 'Anonim').trim();
         if (!authorMap[authorName]) {
@@ -789,6 +928,12 @@
 
         const cat = item.kategori || 'Lainnya';
         catMap[cat] = (catMap[cat] || 0) + 1;
+
+        if (item.metodeInput === 'upload_dokumen' || item.dokumenUrl) {
+          methodMap['Lampiran Word/PDF'] += 1;
+        } else {
+          methodMap['Input Manual'] += 1;
+        }
       });
 
       const sortedAuthors = Object.values(authorMap).sort((a, b) => b.total - a.total || b.words - a.words);
@@ -803,10 +948,8 @@
         </tr>
       `).join('') : `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400">Belum ada data kontributor.</td></tr>`;
 
-      // Distribusi Kategori
-      const categoryStatsList = document.getElementById('categoryStatsList');
       const totalDocs = allArticles.length || 1;
-      categoryStatsList.innerHTML = Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([cat, count]) => {
+      document.getElementById('categoryStatsList').innerHTML = Object.entries(catMap).sort((a, b) => b[1] - a[1]).map(([cat, count]) => {
         const pct = Math.round((count / totalDocs) * 100);
         return `
           <div class="space-y-1">
@@ -820,6 +963,21 @@
           </div>
         `;
       }).join('') || `<p class="text-xs text-slate-400">Belum ada data kategori.</p>`;
+
+      document.getElementById('methodStatsList').innerHTML = Object.entries(methodMap).map(([mLabel, count]) => {
+        const pct = Math.round((count / totalDocs) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-medium">
+              <span>${mLabel}</span>
+              <span class="text-slate-500">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-2 rounded-full bg-indigo-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     // Export CSV
@@ -828,18 +986,21 @@
         showToast('Tidak ada data untuk diekspor.');
         return;
       }
-      const headers = ['Tanggal', 'Nama Penulis', 'Email', 'WhatsApp', 'Kategori', 'Judul', 'Jumlah Kata', 'Status', 'Catatan Redaksi', 'Link Foto'];
+      const headers = ['Tanggal', 'Nama Penulis', 'Email', 'WhatsApp', 'Kategori', 'Metode Input', 'Judul', 'Jumlah Kata', 'Status', 'Link Tayang', 'Catatan Redaksi', 'Link Foto', 'Link Dokumen'];
       const rows = allArticles.map(a => [
         formatDate(a.createdAt),
         a.nama || '',
         a.email || '',
         a.whatsapp || '',
         a.kategori || '',
+        (a.metodeInput === 'upload_dokumen' || a.dokumenUrl) ? 'Upload Word/PDF' : 'Input Manual',
         a.judul || '',
         a.jumlahKata || countWords(a.isi),
         a.status || 'menunggu_review',
+        a.linkTayang || '',
         a.catatanRedaksi || '',
-        a.fotoUrl || ''
+        a.fotoUrl || '',
+        a.dokumenUrl || ''
       ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
 
       const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
@@ -868,44 +1029,110 @@
       return { text: 'Menunggu Review', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' };
     }
 
+    // Bulk Action Helpers
+    const bulkActionBar = document.getElementById('bulkActionBar');
+    const selectedCountLabel = document.getElementById('selectedCountLabel');
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+
+    function updateBulkBar() {
+      if (selectedIds.size > 0) {
+        bulkActionBar.classList.remove('hidden');
+        selectedCountLabel.textContent = selectedIds.size;
+        selectAllCheckbox.checked = currentFilteredArticles.length > 0 && currentFilteredArticles.every(a => selectedIds.has(a.id));
+      } else {
+        bulkActionBar.classList.add('hidden');
+        selectAllCheckbox.checked = false;
+      }
+    }
+
+    selectAllCheckbox.addEventListener('change', () => {
+      if (selectAllCheckbox.checked) {
+        currentFilteredArticles.forEach(a => selectedIds.add(a.id));
+      } else {
+        selectedIds.clear();
+      }
+      renderArticles();
+    });
+
+    document.getElementById('btnCancelBulk').addEventListener('click', () => {
+      selectedIds.clear();
+      renderArticles();
+    });
+
+    async function runBulkStatus(newStatus, label) {
+      if (!selectedIds.size) return;
+      const batch = writeBatch(db);
+      selectedIds.forEach(id => {
+        batch.update(doc(db, "kiriman_berita", id), { status: newStatus, dieditOleh: currentAdminEmail });
+      });
+      await batch.commit();
+      selectedIds.clear();
+      updateBulkBar();
+      showToast(`${label} berhasil diterapkan ke naskah terpilih!`);
+    }
+
+    document.getElementById('btnBulkApprove').addEventListener('click', () => runBulkStatus('disetujui', 'Persetujuan massal'));
+    document.getElementById('btnBulkReject').addEventListener('click', () => runBulkStatus('ditolak', 'Penolakan massal'));
+    document.getElementById('btnBulkDelete').addEventListener('click', async () => {
+      if (!selectedIds.size) return;
+      if (!confirm(`Hapus permanen ${selectedIds.size} naskah terpilih?`)) return;
+      const batch = writeBatch(db);
+      selectedIds.forEach(id => batch.delete(doc(db, "kiriman_berita", id)));
+      await batch.commit();
+      selectedIds.clear();
+      updateBulkBar();
+      showToast('Naskah terpilih telah dihapus permanen.');
+    });
+
     function renderArticles() {
-      const filtered = allArticles.filter(item => {
+      currentFilteredArticles = allArticles.filter(item => {
         const status = item.status || 'menunggu_review';
+        const isDoc = item.metodeInput === 'upload_dokumen' || Boolean(item.dokumenUrl);
         const matchStatus = currentStatusFilter === 'all' || status === currentStatusFilter;
         const matchCat = currentCategoryFilter === 'all' || item.kategori === currentCategoryFilter;
+        const matchMethod = currentMethodFilter === 'all' ||
+          (currentMethodFilter === 'upload_dokumen' && isDoc) ||
+          (currentMethodFilter === 'input_manual' && !isDoc);
         const q = currentSearch.toLowerCase();
         const matchSearch = !q ||
           (item.judul && item.judul.toLowerCase().includes(q)) ||
           (item.nama && item.nama.toLowerCase().includes(q)) ||
           (item.catatanRedaksi && item.catatanRedaksi.toLowerCase().includes(q));
-        return matchStatus && matchCat && matchSearch;
+        return matchStatus && matchCat && matchMethod && matchSearch;
       });
 
       articlesGrid.innerHTML = '';
+      updateBulkBar();
 
-      if (filtered.length === 0) {
+      if (currentFilteredArticles.length === 0) {
         emptyState.classList.remove('hidden');
         return;
       }
       emptyState.classList.add('hidden');
 
-      filtered.forEach(item => {
+      currentFilteredArticles.forEach(item => {
         const badge = getStatusBadge(item.status);
+        const isDoc = item.metodeInput === 'upload_dokumen' || Boolean(item.dokumenUrl);
         const words = item.jumlahKata || countWords(item.isi);
         const readMins = Math.max(1, Math.ceil(words / 200));
+        const isSelected = selectedIds.has(item.id);
+
         const card = document.createElement('article');
-        card.className = "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between";
+        card.className = `bg-white dark:bg-slate-900 rounded-2xl border ${isSelected ? 'border-brand-500 ring-2 ring-brand-500/30' : 'border-slate-200/80 dark:border-slate-800'} overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between`;
 
         card.innerHTML = `
           <div>
             <div class="relative h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <img src="${item.fotoUrl || ''}" alt="${escapeHtml(item.judul)}" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
-                ${escapeHtml(item.kategori || 'Umum')}
-              </span>
+              <label class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm cursor-pointer">
+                <input type="checkbox" class="card-select-cb w-3.5 h-3.5 rounded accent-brand-500 cursor-pointer" ${isSelected ? 'checked' : ''}>
+                <span>${escapeHtml(item.kategori || 'Umum')}</span>
+              </label>
               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${badge.cls}">
                 ${badge.text}
               </span>
+              ${isDoc ? `<span class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded bg-indigo-600/90 text-white text-[10px] font-bold backdrop-blur-xs">📄 File Word/PDF</span>` : ''}
+              ${item.linkTayang ? `<span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded bg-emerald-600/90 text-white text-[10px] font-bold backdrop-blur-xs">🌐 Sudah Tayang</span>` : ''}
             </div>
 
             <div class="p-4 space-y-2">
@@ -927,6 +1154,12 @@
           </div>
         `;
 
+        card.querySelector('.card-select-cb').addEventListener('change', (e) => {
+          if (e.target.checked) selectedIds.add(item.id);
+          else selectedIds.delete(item.id);
+          updateBulkBar();
+        });
+
         card.querySelector('.open-modal-btn').addEventListener('click', () => openArticleModal(item));
         articlesGrid.appendChild(card);
       });
@@ -941,7 +1174,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Filter Listeners
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -958,18 +1190,24 @@
       renderArticles();
     });
 
+    document.getElementById('methodFilter').addEventListener('change', (e) => {
+      currentMethodFilter = e.target.value;
+      renderArticles();
+    });
+
     document.getElementById('searchInput').addEventListener('input', (e) => {
       currentSearch = e.target.value;
       renderArticles();
     });
 
     // =========================================================================
-    // 7. MODAL MEJA EDITOR, PRATINJAU, AI, WHATSAPP & AKSI
+    // 7. MODAL MEJA EDITOR, LAMPIRAN DOKUMEN, PRATINJAU, AI & WHATSAPP
     // =========================================================================
     const articleModal = document.getElementById('articleModal');
     const editCategoryInput = document.getElementById('editCategoryInput');
     const editTitleInput = document.getElementById('editTitleInput');
     const editBodyInput = document.getElementById('editBodyInput');
+    const publishedUrlInput = document.getElementById('publishedUrlInput');
     const editorialNoteInput = document.getElementById('editorialNoteInput');
     const aiOutputBox = document.getElementById('aiOutputBox');
 
@@ -992,7 +1230,6 @@
     editBodyInput.addEventListener('input', updateModalPreviewData);
     editCategoryInput.addEventListener('change', updateModalPreviewData);
 
-    // Switch Mode Editor vs Pratinjau Artikel
     const modeEditBtn = document.getElementById('modeEditBtn');
     const modePreviewBtn = document.getElementById('modePreviewBtn');
     const editorSubView = document.getElementById('editorSubView');
@@ -1016,11 +1253,13 @@
     function openArticleModal(item) {
       activeArticle = item;
       const badge = getStatusBadge(item.status);
+      const isDoc = item.metodeInput === 'upload_dokumen' || Boolean(item.dokumenUrl);
 
       document.getElementById('modalCategoryBadge').textContent = item.kategori || 'Umum';
       const statusBadge = document.getElementById('modalStatusBadge');
       statusBadge.textContent = badge.text;
       statusBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold ${badge.cls}`;
+      document.getElementById('modalMethodBadge').textContent = isDoc ? 'Upload Word/PDF' : 'Input Manual';
       document.getElementById('modalDate').textContent = formatDate(item.createdAt);
 
       document.getElementById('modalAuthor').textContent = item.nama;
@@ -1030,8 +1269,19 @@
       editCategoryInput.value = item.kategori || 'Berita';
       editTitleInput.value = item.judul || '';
       editBodyInput.value = item.isi || '';
+      publishedUrlInput.value = item.linkTayang || '';
       editorialNoteInput.value = item.catatanRedaksi || '';
       document.getElementById('lastEditorBadge').textContent = item.dieditOleh ? `Oleh: ${item.dieditOleh}` : '';
+
+      // Tampilkan box lampiran Word/PDF jika tersedia
+      const docBox = document.getElementById('docAttachmentBox');
+      if (item.dokumenUrl) {
+        docBox.classList.remove('hidden');
+        document.getElementById('modalDocName').textContent = item.dokumenNama || 'Dokumen_Naskah';
+        document.getElementById('modalDownloadDocBtn').href = item.dokumenUrl;
+      } else {
+        docBox.classList.add('hidden');
+      }
 
       document.getElementById('modalImage').src = item.fotoUrl || '';
       document.getElementById('modalDownloadImgBtn').href = item.fotoUrl || '#';
@@ -1052,12 +1302,13 @@
       activeArticle = null;
     });
 
-    // Simpan Perubahan Naskah (Inline Edit)
+    // Simpan Perubahan Naskah & Link Tayang
     document.getElementById('btnSaveEdits').addEventListener('click', async () => {
       if (!activeArticle) return;
       const newTitle = editTitleInput.value.trim();
       const newBody = editBodyInput.value.trim();
       const newCat = editCategoryInput.value;
+      const newLink = publishedUrlInput.value.trim();
       if (!newTitle || !newBody) {
         showToast('Judul dan isi naskah tidak boleh kosong.');
         return;
@@ -1066,12 +1317,13 @@
         judul: newTitle,
         isi: newBody,
         kategori: newCat,
+        linkTayang: newLink,
         jumlahKata: countWords(newBody),
         dieditOleh: currentAdminEmail,
         updatedAt: serverTimestamp()
       });
       document.getElementById('modalCategoryBadge').textContent = newCat;
-      showToast('Perubahan naskah berhasil disimpan!');
+      showToast('Perubahan naskah & link tayang berhasil disimpan!');
     });
 
     // Simpan Catatan Redaksi
@@ -1084,10 +1336,11 @@
       showToast('Catatan internal redaksi disimpan!');
     });
 
-    // Tombol-tombol Salin & Caption Sosmed
+    // Tombol-tombol Salin
     document.getElementById('btnCopyTitle').addEventListener('click', () => copyToClipboard(editTitleInput.value, 'Judul'));
     document.getElementById('btnCopyBody').addEventListener('click', () => copyToClipboard(editBodyInput.value, 'Isi naskah'));
     document.getElementById('btnCopyImgUrl').addEventListener('click', () => activeArticle && copyToClipboard(activeArticle.fotoUrl, 'URL Foto'));
+    document.getElementById('btnCopyDocUrl').addEventListener('click', () => activeArticle?.dokumenUrl && copyToClipboard(activeArticle.dokumenUrl, 'Link Dokumen'));
     document.getElementById('btnCopyAll').addEventListener('click', () => {
       if (!activeArticle) return;
       const fullText = `${editTitleInput.value}\n\nOleh: ${activeArticle.nama}\nKategori: ${editCategoryInput.value}\n\n${editBodyInput.value}`;
@@ -1098,7 +1351,9 @@
       if (!activeArticle) return;
       const sentences = editBodyInput.value.trim().split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
       const tags = defaultHashtagsInput.value.trim();
-      const caption = `📰 *${editTitleInput.value.toUpperCase()}*\n\n${sentences}\n\n✍️ Kontributor: ${activeArticle.nama}\n📂 Kategori: ${editCategoryInput.value}\n\n${tags}`;
+      const pubUrl = publishedUrlInput.value.trim();
+      const linkLine = pubUrl ? `\n🔗 Baca selengkapnya: ${pubUrl}\n` : '\n';
+      const caption = `📰 *${editTitleInput.value.toUpperCase()}*\n\n${sentences}\n\n✍️ Kontributor: ${activeArticle.nama}\n📂 Kategori: ${editCategoryInput.value}${linkLine}\n${tags}`;
       copyToClipboard(caption, 'Caption media sosial');
     });
 
@@ -1107,12 +1362,18 @@
       if (!activeArticle) return;
       const cleanWa = String(activeArticle.whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
       const note = editorialNoteInput.value.trim();
-      let msg = '';
-      if (type === 'approve') {
-        msg = `Assalamu'alaikum Kak *${activeArticle.nama}*,\n\nTerima kasih telah mengirimkan tulisan berjudul *"${editTitleInput.value}"*.\nNaskah Anda telah *DISETUJUI* oleh tim redaksi dan siap/telah dipublikasikan.\n\nSalam hangat,\nTim Redaksi`;
-      } else {
-        msg = `Assalamu'alaikum Kak *${activeArticle.nama}*,\n\nTerima kasih atas kiriman tulisan berjudul *"${editTitleInput.value}"*.\nSetelah ditinjau redaksi, naskah memerlukan sedikit perbaikan sebelum tayang${note ? `:\n\nCatatan: _${note}_` : '.'}\n\nMohon konfirmasinya ya Kak. Terima kasih.`;
-      }
+      const pubUrl = publishedUrlInput.value.trim();
+
+      const linkText = pubUrl ? `\n\nSilakan baca dan bagikan beritanya di tautan berikut:\n${pubUrl}` : '';
+      const noteText = note ? `:\n\nCatatan Redaksi: _${note}_` : '.';
+
+      const rawTpl = type === 'approve' ? waApproveTplInput.value : waRevisionTplInput.value;
+      const msg = rawTpl
+        .replace(/\{nama\}/g, activeArticle.nama || 'Kontributor')
+        .replace(/\{judul\}/g, editTitleInput.value)
+        .replace(/\{link_tayang\}/g, linkText)
+        .replace(/\{catatan\}/g, noteText);
+
       window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
     document.getElementById('btnWaApprove').addEventListener('click', () => openSmartWa('approve'));
@@ -1123,16 +1384,21 @@
       const apiKey = localStorage.getItem('redaksi_gemini_key');
       if (!apiKey) {
         aiOutputBox.classList.remove('hidden');
-        aiOutputBox.textContent = "⚠️ Gemini API Key belum diisi. Silakan buka menu 'Asisten AI & Template' di sidebar kiri untuk memasukkan API Key gratis Anda.";
+        aiOutputBox.textContent = "⚠️ Gemini API Key belum diisi. Silakan buka menu 'Asisten AI & Tagar' di sidebar kiri untuk memasukkan API Key gratis Anda.";
         return;
       }
 
       aiOutputBox.classList.remove('hidden');
       aiOutputBox.textContent = "⏳ Sedang menganalisis naskah...";
 
-      const prompt = mode === 'headlines'
-        ? `Buatkan 3 alternatif judul berita jurnalistik yang menarik, ringkas, dan ramah SEO dalam Bahasa Indonesia untuk naskah berikut (tulis langsung poin 1-3 tanpa pembuka):\n\nJudul asli: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`
-        : `Buatkan ringkasan pembuka (lead/excerpt) maksimal 2 kalimat yang padat dan menarik dalam Bahasa Indonesia untuk deskripsi SEO berita berikut:\n\nJudul: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`;
+      let prompt = '';
+      if (mode === 'headlines') {
+        prompt = `Buatkan 3 alternatif judul berita jurnalistik yang menarik, ringkas, dan ramah SEO dalam Bahasa Indonesia untuk naskah berikut (tulis langsung poin 1-3 tanpa pembuka):\n\nJudul asli: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`;
+      } else if (mode === 'summary') {
+        prompt = `Buatkan ringkasan pembuka (lead/excerpt) maksimal 2 kalimat yang padat dan menarik dalam Bahasa Indonesia untuk deskripsi SEO berita berikut:\n\nJudul: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 2500)}`;
+      } else {
+        prompt = `Periksa ejaan (EYD/PUEBI), salah ketik (typo), dan keefektifan kalimat dari naskah berita berikut. Sebutkan poin-poin perbaikannya secara ringkas dan jelas dalam Bahasa Indonesia:\n\nJudul: ${editTitleInput.value}\nIsi: ${editBodyInput.value.slice(0, 3000)}`;
+      }
 
       try {
         const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
@@ -1150,6 +1416,7 @@
     }
     document.getElementById('btnAiHeadlines').addEventListener('click', () => runAiAssistant('headlines'));
     document.getElementById('btnAiSummary').addEventListener('click', () => runAiAssistant('summary'));
+    document.getElementById('btnAiProofread').addEventListener('click', () => runAiAssistant('proofread'));
 
     // Aksi Setujui / Tolak / Hapus
     document.getElementById('btnApproveDoc').addEventListener('click', async () => {
