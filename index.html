@@ -35,6 +35,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Library Ringan untuk Ekstraksi Teks Word (.docx) & PDF (.pdf) di Browser -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <style>
     body { font-family: 'Inter', sans-serif; }
     .glass-card {
@@ -54,7 +58,7 @@
         </div>
         <div>
           <h1 class="font-bold text-base sm:text-lg tracking-tight leading-none">Kirim Tulisan</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Portal Kontributor Berita & Opini</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Portal Kontributor Berita &amp; Opini</p>
         </div>
       </div>
 
@@ -73,7 +77,7 @@
     <div class="mb-6 p-4 rounded-2xl bg-brand-50 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-800/40 flex items-start gap-3">
       <svg class="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
       <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-        Pastikan naskah memiliki panjang minimal <strong>200 kata</strong> dan dilengkapi foto pendukung asli (maksimal <strong>10 MB</strong>). Draf tulisan tersimpan otomatis di peramban agar tidak hilang.
+        Pilih salah satu metode pengiriman naskah: <strong>ketik/tempel teks langsung</strong> atau <strong>unggah file Word (.docx) / PDF</strong> (minimal <strong>200 kata</strong>), lalu sertakan 1 foto pendukung asli (maksimal <strong>10 MB</strong>).
       </div>
     </div>
 
@@ -111,14 +115,14 @@
 
         <hr class="border-slate-200 dark:border-slate-800">
 
-        <!-- Section 2: Detail Naskah -->
+        <!-- Section 2: Detail Naskah (2 Metode Input) -->
         <div>
           <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-4 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 inline-flex items-center justify-center text-xs font-bold">2</span>
             Detail Naskah
           </h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
             <div>
               <label for="kategori" class="block text-sm font-medium mb-1.5">Kategori Tulisan <span class="text-rose-500">*</span></label>
               <select id="kategori" name="kategori" required
@@ -138,17 +142,65 @@
             </div>
           </div>
 
+          <!-- Switcher 2 Metode Pengiriman Naskah -->
+          <div class="mb-4">
+            <span class="block text-sm font-medium mb-2">Pilih Metode Input Naskah <span class="text-rose-500">*</span></span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70">
+              <button type="button" id="tabManualBtn"
+                class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                <span>1. Input Manual / Copy-Paste</span>
+              </button>
+
+              <button type="button" id="tabFileBtn"
+                class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>2. Upload Word (.docx) / PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL METODE 2: UPLOAD WORD / PDF -->
+          <div id="docUploadPanel" class="hidden mb-4 space-y-3">
+            <div id="docDropZone" class="relative border-2 border-dashed border-indigo-300 dark:border-indigo-700/70 hover:border-brand-500 rounded-2xl p-5 text-center transition cursor-pointer bg-indigo-50/40 dark:bg-indigo-950/20">
+              <input type="file" id="docFile" accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+              
+              <div id="docPlaceholder" class="space-y-1.5 pointer-events-none">
+                <div class="w-11 h-11 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                </div>
+                <p class="text-sm font-semibold">Pilih atau seret file Word (.docx) / PDF ke sini</p>
+                <p class="text-xs text-slate-400">Teks akan dibaca otomatis &amp; file asli ikut dikirim ke redaksi (Maks. 10 MB)</p>
+              </div>
+
+              <div id="docSelectedInfo" class="hidden flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-800 relative z-10">
+                <div class="flex items-center gap-3 text-left overflow-hidden">
+                  <span id="docBadgeExt" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase shrink-0">DOCX</span>
+                  <div class="truncate">
+                    <p id="docFileName" class="text-xs sm:text-sm font-semibold truncate"></p>
+                    <p id="docFileMeta" class="text-[11px] text-slate-400"></p>
+                  </div>
+                </div>
+                <button type="button" id="removeDocBtn" class="px-3 py-1.5 rounded-lg bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400 text-xs font-semibold hover:bg-rose-200 transition shrink-0">
+                  Hapus File
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AREA TEKS NASKAH (Dipakai untuk Input Manual maupun Hasil Ekstrak Word/PDF) -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label for="isi" class="block text-sm font-medium">Isi / Detail Tulisan <span class="text-rose-500">*</span></label>
+              <label for="isi" id="isiLabel" class="block text-sm font-medium">Isi / Detail Tulisan <span class="text-rose-500">*</span></label>
               <span id="wordCounter" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                 0 / 200 kata
               </span>
             </div>
-            <textarea id="isi" name="isi" rows="9" placeholder="Tuliskan berita atau artikel lengkap Anda di sini (minimal 200 kata)..." required
+            <textarea id="isi" name="isi" rows="9" placeholder="Tuliskan atau tempel (copy-paste) berita lengkap Anda di sini (minimal 200 kata)..." required
               class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition text-sm leading-relaxed"></textarea>
             <div class="flex justify-between items-center mt-1.5 text-xs text-slate-400">
-              <span>Draf otomatis aktif</span>
+              <span id="helperTextNote">Draf otomatis aktif di peramban</span>
               <button type="button" id="clearDraftBtn" class="text-rose-500 hover:underline hidden">Hapus draf tersimpan</button>
             </div>
           </div>
@@ -189,7 +241,7 @@
         <!-- Progress Bar Upload -->
         <div id="progressWrapper" class="hidden space-y-1.5">
           <div class="flex justify-between text-xs font-medium">
-            <span id="progressLabel">Mengunggah foto...</span>
+            <span id="progressLabel">Mengunggah berkas...</span>
             <span id="progressPercent">0%</span>
           </div>
           <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
@@ -219,13 +271,18 @@
     &copy; <span id="yearNow"></span> Redaksi Portal Berita &bull; Ditenagai oleh Firebase &amp; GitHub Pages
   </footer>
 
-  <!-- Firebase Firestore SDK v10 (Tanpa Storage agar 100% Gratis di Spark Plan) -->
+  <!-- Firebase Firestore SDK v10 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+    // Konfigurasi Worker PDF.js
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     // =========================================================================
-    // 1. KONFIGURASI FIREBASE (GANTI DENGAN KONFIGURASI PROJECT FIREBASE ANDA)
+    // 1. KONFIGURASI FIREBASE & CLOUDINARY
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAQXjs8zjeD0DRS3mkBmuf8B6obsxiYuIQ",
@@ -236,18 +293,14 @@
       appId: "1:475953992906:web:7a65d2f80f949dc225d033"
     };
 
-    // =========================================================================
-    // 2. KONFIGURASI CLOUDINARY GRATIS (UNTUK UPLOAD FOTO)
-    // =========================================================================
-    const CLOUDINARY_CLOUD_NAME = "dzl3nsk5"; // Contoh: "jsitlampung"
-    const CLOUDINARY_UPLOAD_PRESET = "berita_jsitlampung"; // Contoh: "berita_preset"
+    const CLOUDINARY_CLOUD_NAME = "dzl3nsk5";
+    const CLOUDINARY_UPLOAD_PRESET = "berita_jsitlampung";
 
-    // Inisialisasi Firestore
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     // =========================================================================
-    // 3. PENGATURAN TEMA (DARK / LIGHT MODE)
+    // 2. PENGATURAN TEMA (DARK / LIGHT MODE)
     // =========================================================================
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('themeToggle');
@@ -265,10 +318,146 @@
     });
 
     // =========================================================================
-    // 4. PENGHITUNG KATA & AUTO-SAVE DRAF
+    // 3. SWITCHER 2 METODE INPUT (MANUAL VS UPLOAD WORD/PDF)
+    // =========================================================================
+    let inputMethod = 'manual'; // 'manual' | 'document'
+    const tabManualBtn = document.getElementById('tabManualBtn');
+    const tabFileBtn = document.getElementById('tabFileBtn');
+    const docUploadPanel = document.getElementById('docUploadPanel');
+    const isiLabel = document.getElementById('isiLabel');
+    const helperTextNote = document.getElementById('helperTextNote');
+    const isiInput = document.getElementById('isi');
+
+    function switchInputMethod(method) {
+      inputMethod = method;
+      if (method === 'manual') {
+        tabManualBtn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition flex items-center justify-center gap-2";
+        tabFileBtn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center justify-center gap-2";
+        docUploadPanel.classList.add('hidden');
+        isiLabel.innerHTML = 'Isi / Detail Tulisan <span class="text-rose-500">*</span>';
+        isiInput.placeholder = "Tuliskan atau tempel (copy-paste) berita lengkap Anda di sini (minimal 200 kata)...";
+        helperTextNote.textContent = "Draf otomatis aktif di peramban";
+      } else {
+        tabFileBtn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition flex items-center justify-center gap-2";
+        tabManualBtn.className = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition flex items-center justify-center gap-2";
+        docUploadPanel.classList.remove('hidden');
+        isiLabel.innerHTML = 'Pratinjau Isi Dokumen (Otomatis Terbaca &amp; Bisa Diedit) <span class="text-rose-500">*</span>';
+        isiInput.placeholder = "Setelah Anda memilih file Word (.docx) atau PDF di atas, isi teksnya akan muncul otomatis di kotak ini...";
+        helperTextNote.textContent = "File Word/PDF asli akan ikut dilampirkan untuk redaksi";
+      }
+    }
+
+    tabManualBtn.addEventListener('click', () => switchInputMethod('manual'));
+    tabFileBtn.addEventListener('click', () => switchInputMethod('document'));
+
+    // =========================================================================
+    // 4. EKSTRAKSI TEKS OTOMATIS DARI WORD (.DOCX) & PDF (.PDF)
+    // =========================================================================
+    const docFileInput = document.getElementById('docFile');
+    const docPlaceholder = document.getElementById('docPlaceholder');
+    const docSelectedInfo = document.getElementById('docSelectedInfo');
+    const docBadgeExt = document.getElementById('docBadgeExt');
+    const docFileName = document.getElementById('docFileName');
+    const docFileMeta = document.getElementById('docFileMeta');
+    const removeDocBtn = document.getElementById('removeDocBtn');
+    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+    function resetDocSelection() {
+      docFileInput.value = '';
+      docPlaceholder.classList.remove('hidden');
+      docSelectedInfo.classList.add('hidden');
+    }
+
+    async function extractTextFromDocx(arrayBuffer) {
+      const result = await window.mammoth.extractRawText({ arrayBuffer });
+      return result.value.trim();
+    }
+
+    async function extractTextFromPdf(arrayBuffer) {
+      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = [];
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        const pageText = textContent.items.map(item => item.str).join(' ');
+        fullText.push(pageText);
+      }
+      return fullText.join('\n\n').replace(/\s+\n/g, '\n').trim();
+    }
+
+    docFileInput.addEventListener('change', async () => {
+      const file = docFileInput.files[0];
+      if (!file) return;
+
+      const fileNameLower = file.name.toLowerCase();
+      const isDocx = fileNameLower.endsWith('.docx');
+      const isPdf = fileNameLower.endsWith('.pdf');
+
+      if (!isDocx && !isPdf) {
+        showStatus('Format dokumen tidak didukung. Gunakan file Word (.docx) atau PDF (.pdf).', 'error');
+        resetDocSelection();
+        return;
+      }
+
+      if (file.size > MAX_FILE_SIZE) {
+        showStatus('Ukuran dokumen melebihi batas maksimal 10 MB.', 'error');
+        resetDocSelection();
+        return;
+      }
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      docBadgeExt.textContent = isDocx ? 'DOCX' : 'PDF';
+      docBadgeExt.className = isDocx
+        ? 'px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold uppercase shrink-0'
+        : 'px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold uppercase shrink-0';
+      docFileName.textContent = file.name;
+      docFileMeta.textContent = `${sizeMB} MB • Sedang membaca isi teks dokumen...`;
+      docPlaceholder.classList.add('hidden');
+      docSelectedInfo.classList.remove('hidden');
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const extractedText = isDocx
+          ? await extractTextFromDocx(arrayBuffer)
+          : await extractTextFromPdf(arrayBuffer);
+
+        if (!extractedText) {
+          docFileMeta.textContent = `${sizeMB} MB • Dokumen berupa gambar/scan (teks kosong)`;
+          showStatus('File PDF/Word terbaca kosong (kemungkinan hasil scan gambar). Silakan ketik/tempel teksnya secara manual di kotak bawah.', 'error');
+          return;
+        }
+
+        isiInput.value = extractedText;
+        localStorage.setItem('draft_berita_isi', extractedText);
+        updateWordCounter();
+        clearDraftBtn.classList.remove('hidden');
+
+        // Isi judul otomatis dari nama file jika kolom judul masih kosong
+        const judulInput = document.getElementById('judul');
+        if (!judulInput.value.trim()) {
+          const autoTitle = file.name.replace(/\.(docx|pdf)$/i, '').replace(/[_-]+/g, ' ').trim();
+          judulInput.value = autoTitle;
+          localStorage.setItem('draft_berita_judul', autoTitle);
+        }
+
+        docFileMeta.textContent = `${sizeMB} MB • Berhasil mengekstrak ${countWords(extractedText)} kata`;
+        statusBox.classList.add('hidden');
+      } catch (err) {
+        console.error('Gagal mengekstrak dokumen:', err);
+        docFileMeta.textContent = `${sizeMB} MB • Gagal membaca isi file`;
+        showStatus('Gagal membaca isi dokumen. Pastikan file tidak terproteksi password atau rusak.', 'error');
+      }
+    });
+
+    removeDocBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetDocSelection();
+    });
+
+    // =========================================================================
+    // 5. PENGHITUNG KATA & AUTO-SAVE DRAF
     // =========================================================================
     const form = document.getElementById('beritaForm');
-    const isiInput = document.getElementById('isi');
     const wordCounter = document.getElementById('wordCounter');
     const clearDraftBtn = document.getElementById('clearDraftBtn');
     const draftFields = ['nama', 'email', 'whatsapp', 'kategori', 'judul', 'isi'];
@@ -313,6 +502,7 @@
     clearDraftBtn.addEventListener('click', () => {
       draftFields.forEach(id => localStorage.removeItem(`draft_berita_${id}`));
       form.reset();
+      resetDocSelection();
       resetImagePreview();
       updateWordCounter();
       clearDraftBtn.classList.add('hidden');
@@ -322,7 +512,7 @@
     loadDraft();
 
     // =========================================================================
-    // 5. PREVIEW & VALIDASI GAMBAR (MAKS 10MB)
+    // 6. PREVIEW & VALIDASI GAMBAR (MAKS 10MB)
     // =========================================================================
     const fotoInput = document.getElementById('foto');
     const uploadPlaceholder = document.getElementById('uploadPlaceholder');
@@ -330,7 +520,6 @@
     const imagePreview = document.getElementById('imagePreview');
     const fileInfo = document.getElementById('fileInfo');
     const removeImageBtn = document.getElementById('removeImageBtn');
-    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 
     function resetImagePreview() {
       fotoInput.value = '';
@@ -373,7 +562,7 @@
     });
 
     // =========================================================================
-    // 6. HELPER STATUS NOTIFIKASI
+    // 7. HELPER STATUS NOTIFIKASI
     // =========================================================================
     const statusBox = document.getElementById('statusBox');
 
@@ -390,7 +579,7 @@
     }
 
     // =========================================================================
-    // 7. UPLOAD KE CLOUDINARY + SIMPAN KE FIRESTORE
+    // 8. UPLOAD KE CLOUDINARY (AUTO RESOURCE TYPE) + SIMPAN KE FIRESTORE
     // =========================================================================
     const btnSubmit = document.getElementById('btnSubmit');
     const btnText = document.getElementById('btnText');
@@ -414,36 +603,36 @@
       }
     }
 
-    function uploadToCloudinary(file) {
+    // Menggunakan endpoint /auto/upload agar bisa mengunggah Foto maupun Word/PDF
+    function uploadToCloudinary(file, folderName, onProgressCallback) {
       return new Promise((resolve, reject) => {
-        const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
+        const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
         const xhr = new XMLHttpRequest();
         const formData = new FormData();
         formData.append('file', file);
         formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-        formData.append('folder', 'kiriman_berita');
+        formData.append('folder', folderName);
 
         xhr.open('POST', url, true);
 
         xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
+          if (e.lengthComputable && onProgressCallback) {
             const percent = Math.round((e.loaded / e.total) * 100);
-            progressBar.style.width = `${percent}%`;
-            progressPercent.textContent = `${percent}%`;
+            onProgressCallback(percent);
           }
         };
 
         xhr.onload = () => {
           if (xhr.status >= 200 && xhr.status < 300) {
             const response = JSON.parse(xhr.responseText);
-            resolve(response.secure_url); // URL publik yang bisa langsung dibuka editor
+            resolve(response.secure_url);
           } else {
             const errResp = JSON.parse(xhr.responseText || '{}');
-            reject(new Error(errResp.error?.message || 'Gagal mengunggah gambar ke server.'));
+            reject(new Error(errResp.error?.message || 'Gagal mengunggah berkas ke server.'));
           }
         };
 
-        xhr.onerror = () => reject(new Error('Koneksi terputus saat mengunggah gambar.'));
+        xhr.onerror = () => reject(new Error('Koneksi terputus saat mengunggah berkas.'));
         xhr.send(formData);
       });
     }
@@ -458,10 +647,16 @@
       const kategori = document.getElementById('kategori').value;
       const judul = document.getElementById('judul').value.trim();
       const isi = isiInput.value.trim();
-      const file = fotoInput.files[0];
+      const fotoFile = fotoInput.files[0];
+      const docFile = docFileInput.files[0];
 
-      if (!nama || !email || !whatsapp || !kategori || !judul || !isi) {
-        showStatus('Harap lengkapi semua kolom yang wajib diisi.', 'error');
+      if (!nama || !email || !whatsapp || !kategori || !judul) {
+        showStatus('Harap lengkapi identitas penulis, kategori, dan judul tulisan.', 'error');
+        return;
+      }
+
+      if (inputMethod === 'document' && !docFile && !isi) {
+        showStatus('Harap unggah file Word (.docx) atau PDF terlebih dahulu.', 'error');
         return;
       }
 
@@ -471,7 +666,7 @@
         return;
       }
 
-      if (!file) {
+      if (!fotoFile) {
         showStatus('Harap unggah 1 foto pendukung berita.', 'error');
         return;
       }
@@ -480,13 +675,31 @@
       progressWrapper.classList.remove('hidden');
       progressBar.style.width = '0%';
       progressPercent.textContent = '0%';
-      progressLabel.textContent = 'Mengunggah foto pendukung...';
 
       try {
-        // 1. Upload foto ke Cloudinary (Gratis)
-        const fotoUrl = await uploadToCloudinary(file);
+        let dokumenUrl = "";
+        let dokumenNama = "";
 
-        // 2. Simpan metadata & naskah ke Cloud Firestore (Gratis di Spark Plan)
+        // 1. Jika user melampirkan file Word / PDF, unggah file aslinya ke Cloudinary
+        if (docFile) {
+          progressLabel.textContent = 'Mengunggah dokumen Word/PDF...';
+          dokumenUrl = await uploadToCloudinary(docFile, 'kiriman_dokumen', (pct) => {
+            progressBar.style.width = `${pct}%`;
+            progressPercent.textContent = `${pct}%`;
+          });
+          dokumenNama = docFile.name;
+        }
+
+        // 2. Upload foto pendukung ke Cloudinary
+        progressBar.style.width = '0%';
+        progressPercent.textContent = '0%';
+        progressLabel.textContent = 'Mengunggah foto pendukung...';
+        const fotoUrl = await uploadToCloudinary(fotoFile, 'kiriman_berita', (pct) => {
+          progressBar.style.width = `${pct}%`;
+          progressPercent.textContent = `${pct}%`;
+        });
+
+        // 3. Simpan ke Cloud Firestore
         progressLabel.textContent = 'Menyimpan naskah ke database...';
         await addDoc(collection(db, "kiriman_berita"), {
           nama,
@@ -496,6 +709,9 @@
           judul,
           isi,
           jumlahKata: countWords(isi),
+          metodeInput: docFile ? 'upload_dokumen' : 'input_manual',
+          dokumenUrl,
+          dokumenNama,
           fotoUrl,
           status: "menunggu_review",
           createdAt: serverTimestamp()
@@ -504,12 +720,13 @@
         // Bersihkan form dan draf lokal
         draftFields.forEach(id => localStorage.removeItem(`draft_berita_${id}`));
         form.reset();
+        resetDocSelection();
         resetImagePreview();
         updateWordCounter();
         clearDraftBtn.classList.add('hidden');
         progressWrapper.classList.add('hidden');
 
-        showStatus('Sukses! Berita dan foto Anda telah terkirim ke redaksi.', 'success');
+        showStatus('Sukses! Naskah dan foto Anda telah terkirim ke redaksi.', 'success');
       } catch (err) {
         console.error("Error saat mengirim:", err);
         progressWrapper.classList.add('hidden');
